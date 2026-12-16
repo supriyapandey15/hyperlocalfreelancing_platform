@@ -139,7 +139,7 @@ Testing can include:
 
 ## Author
 
-**Your Name**
+**Supriya Pandey**
 
 Java | Web Development | Software Testing
 
