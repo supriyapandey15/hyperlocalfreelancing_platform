@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | SkillSphere</title>
+
+<style>
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 24px;
+	background: linear-gradient(135deg, #eef2ff, #dbeafe);
+}
+
+.signup-container {
+	width: 100%;
+	max-width: 460px;
+	padding: 32px;
+	background: #fff;
+	border-radius: 15px;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+	text-align: center;
+	color: #4338ca;
+	margin-bottom: 8px;
+}
+
+.subtitle {
+	text-align: center;
+	color: #666;
+	margin-bottom: 24px;
+}
+
+.form-group {
+	margin-bottom: 16px;
+}
+
+.form-group>label {
+	display: block;
+	margin-bottom: 7px;
+	font-size: 14px;
+	font-weight: bold;
+	color: #333;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"]
+	{
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #ccc;
+	border-radius: 7px;
+	font-size: 15px;
+}
+
+input:focus {
+	outline: 2px solid #c7d2fe;
+	border-color: #4f46e5;
+}
+
+.role-options {
+	display: flex;
+	gap: 22px;
+	margin-top: 10px;
+}
+
+.role-options label, .terms label {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 14px;
+	font-weight: normal;
+}
+
+.terms {
+	margin: 18px 0;
+}
+
+button {
+	width: 100%;
+	padding: 13px;
+	border: none;
+	border-radius: 7px;
+	font-size: 16px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+#signupBtn {
+	background: #4f46e5;
+	color: white;
+}
+
+#signupBtn:hover {
+	background: #3730a3;
+}
+
+button:disabled {
+	opacity: 0.65;
+	cursor: wait;
+}
+
+.message {
+	display: none;
+	margin-bottom: 18px;
+	padding: 12px;
+	border-radius: 7px;
+	font-size: 14px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.message.success {
+	display: block;
+	background: #dcfce7;
+	color: #166534;
+}
+
+.message.error {
+	display: block;
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.login-links {
+	margin-top: 20px;
+	text-align: center;
+	font-size: 14px;
+	line-height: 2;
+	color: #555;
+}
+
+a {
+	color: #4338ca;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+	<main class="signup-container">
+		<h1>SkillSphere</h1>
+		<p class="subtitle">Create your account</p>
+
+		<div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+		<form id="signupForm">
+			<div class="form-group">
+				<label for="fullName">Full Name</label> <input type="text"
+					id="fullName" name="fullName" maxlength="100" autocomplete="name"
+					required>
+			</div>
+
+			<div class="form-group">
+				<label for="email">Email Address</label> <input type="email"
+					id="email" name="email" maxlength="254" autocomplete="email"
+					required>
+			</div>
+
+			<div class="form-group">
+				<label for="phone">Phone Number</label> <input type="tel" id="phone"
+					name="phone" autocomplete="tel" required>
+			</div>
+
+			<div class="form-group">
+				<label for="city">City</label> <input type="text" id="city"
+					name="city" maxlength="100" required>
+			</div>
+
+			<div class="form-group">
+				<label for="password">Password</label> <input type="password"
+					id="password" name="password" minlength="8"
+					autocomplete="new-password" required>
+			</div>
+
+			<div class="form-group">
+				<label for="confirmPassword">Confirm Password</label> <input
+					type="password" id="confirmPassword" name="confirmPassword"
+					minlength="8" autocomplete="new-password" required>
+			</div>
+
+			<div class="form-group">
+				<label>Register As</label>
+
+				<div class="role-options">
+					<label> <input type="radio" name="role" value="CUSTOMER"
+						required> Customer
+					</label> <label> <input type="radio" name="role" value="FREELANCER">
+						Freelancer
+					</label>
+				</div>
+			</div>
+
+			<div class="terms">
+				<label> <input type="checkbox" id="terms" required>
+					I agree to the terms and conditions.
+				</label>
+			</div>
+
+			<button type="submit" id="signupBtn">Create Account</button>
+		</form>
+
+		<div class="login-links">
+			Already have an account?<br> <a href="customer-login.html">Customer
+				Login</a> | <a href="freelancer-login.html">Freelancer Login</a>
+		</div>
+	</main>
+
+	<script>
+        "use strict";
+
+        const signupForm = document.getElementById("signupForm");
+        const formMessage = document.getElementById("formMessage");
+        const signupBtn = document.getElementById("signupBtn");
+        const passwordInput = document.getElementById("password");
+        const confirmPasswordInput =
+            document.getElementById("confirmPassword");
+
+        function showMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = "message " + type;
+        }
+
+        function getContextPath() {
+            const parts = window.location.pathname
+                .split("/")
+                .filter(Boolean);
+
+            return parts.length > 1 ? "/" + parts[0] : "";
+        }
+
+        signupForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            formMessage.textContent = "";
+            formMessage.className = "message";
+
+            if (!signupForm.reportValidity()) {
+                return;
+            }
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const city =
+                document.getElementById("city").value.trim();
+
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            const selectedRole =
+                document.querySelector('input[name="role"]:checked');
+
+            if (!fullName || !email || !phone || !city) {
+                showMessage(
+                    "Please complete all required fields.",
+                    "error"
+                );
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.", "error");
+                confirmPasswordInput.focus();
+                return;
+            }
+
+            const passwordBytes =
+                new TextEncoder().encode(password).length;
+
+            if (password.length < 8 || passwordBytes > 72) {
+                showMessage(
+                    "Password must be at least 8 characters and no more than 72 UTF-8 bytes.",
+                    "error"
+                );
+                passwordInput.focus();
+                return;
+            }
+
+            if (!selectedRole) {
+                showMessage(
+                    "Please select Customer or Freelancer.",
+                    "error"
+                );
+                return;
+            }
+
+            const role = selectedRole.value;
+
+            signupBtn.disabled = true;
+            signupBtn.textContent = "Creating Account...";
+
+            let registrationSucceeded = false;
+
+            try {
+                const response = await fetch(
+                    getContextPath() + "/register",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded;charset=UTF-8"
+                        },
+                        credentials: "same-origin",
+                        body: new URLSearchParams({
+                            fullName: fullName,
+                            email: email,
+                            phone: phone,
+                            city: city,
+                            password: password,
+                            role: role
+                        }).toString()
+                    }
+                );
+
+                const result = (await response.text()).trim();
+
+                if (response.ok && result === "SUCCESS") {
+                    registrationSucceeded = true;
+
+                    showMessage(
+                        "Registration successful! Redirecting to login...",
+                        "success"
+                    );
+
+                    signupBtn.textContent = "Registration Successful";
+
+                    const loginPage = role === "FREELANCER"
+                        ? "freelancer-login.html"
+                        : "customer-login.html";
+
+                    window.setTimeout(function () {
+                        window.location.assign(
+                            getContextPath() + "/" + loginPage
+                        );
+                    }, 1500);
+
+                    return;
+                }
+
+                const messages = {
+                    EMAIL_EXISTS:
+                        "This email is already registered. Please log in.",
+                    INVALID_EMAIL:
+                        "Please enter a valid email address.",
+                    WEAK_PASSWORD:
+                        "Please choose a valid password.",
+                    MISSING_FIELDS:
+                        "Please complete all required fields.",
+                    NAME_REQUIRED:
+                        "Please enter your full name.",
+                    INVALID_ROLE:
+                        "Please select Customer or Freelancer.",
+                    INVALID_FIELDS:
+                        "Please check your entered details.",
+                    REGISTRATION_FAILED:
+                        "Registration failed. Please try again."
+                };
+
+                console.error(
+                    "Registration response:",
+                    response.status,
+                    result
+                );
+
+                showMessage(
+                    messages[result] ||
+                    "Registration failed. Please try again.",
+                    "error"
+                );
+
+            } catch (error) {
+                console.error("Registration request failed:", error);
+
+                showMessage(
+                    "Unable to connect to the server. Check that SkillSphere is running.",
+                    "error"
+                );
+
+            } finally {
+                if (!registrationSucceeded) {
+                    signupBtn.disabled = false;
+                    signupBtn.textContent = "Create Account";
+                }
+            }
+        });
+    </script>
+</body>
+</html>

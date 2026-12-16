@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Passkey Login | SkillSphere</title>
+<style>
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #f3f5fb;
+	font-family: Arial, sans-serif;
+}
+
+.login-card {
+	background: white;
+	width: 360px;
+	max-width: calc(100% - 56px);
+	padding: 32px;
+	border-radius: 14px;
+	box-shadow: 0 8px 30px #00000012;
+	text-align: center;
+}
+
+h2 {
+	color: #252c45;
+}
+
+p {
+	color: #60677b;
+	line-height: 1.5;
+}
+
+button {
+	width: 100%;
+	padding: 13px;
+	border: none;
+	border-radius: 7px;
+	background: #4f46e5;
+	color: white;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+#message {
+	margin-top: 18px;
+	overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+	<div class="login-card">
+		<h2>SkillSphere Admin</h2>
+		<p>Verify your identity using your registered passkey.</p>
+		<button id="passkeyButton" type="button">Sign in with Passkey</button>
+		<p id="message" role="status" aria-live="polite"></p>
+	</div>
+
+	<script>
+        "use strict";
+
+        const contextPath =
+            window.location.pathname.substring(
+                0, window.location.pathname.lastIndexOf("/")
+            );
+
+        const button = document.getElementById("passkeyButton");
+        const message = document.getElementById("message");
+
+        function decodeBase64Url(value, fieldName) {
+            if (typeof value !== "string" || value.length === 0) {
+                throw new Error(
+                    "The server response is missing " + fieldName +
+                    ". Check the admin-passkey-login-options response."
+                );
+            }
+
+            const base64 = value
+                .replace(/-/g, "+")
+                .replace(/_/g, "/");
+
+            const padded =
+                base64 + "=".repeat((4 - base64.length % 4) % 4);
+
+            const binary = atob(padded);
+
+            return Uint8Array.from(
+                binary, character => character.charCodeAt(0)
+            );
+        }
+
+        function encodeBase64Url(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = "";
+
+            bytes.forEach(byte => {
+                binary += String.fromCharCode(byte);
+            });
+
+            return btoa(binary)
+                .replace(/\+/g, "-")
+                .replace(/\//g, "_")
+                .replace(/=+$/g, "");
+        }
+
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            message.textContent = "Starting passkey verification...";
+
+            try {
+                if (!window.isSecureContext ||
+                    !window.PublicKeyCredential ||
+                    !navigator.credentials) {
+                    throw new Error(
+                        "Passkeys require a supported browser and a secure localhost connection."
+                    );
+                }
+
+                // 1. Request assertion options from the server.
+                const optionsResponse = await fetch(
+                    contextPath + "/admin-passkey-login-options",
+                    {
+                        method: "POST",
+                        credentials: "same-origin"
+                    }
+                );
+
+                const responseText = await optionsResponse.text();
+                let optionsResponseData;
+
+                try {
+                    optionsResponseData = JSON.parse(responseText);
+                } catch {
+                    throw new Error(
+                        "The server did not return JSON for passkey login options. HTTP " +
+                        optionsResponse.status
+                    );
+                }
+
+                if (!optionsResponse.ok) {
+                    throw new Error(
+                        optionsResponseData.message ||
+                        optionsResponseData.error ||
+                        "Could not start login. Please sign in with your admin password again."
+                    );
+                }
+
+                console.log(
+                    "Passkey options response:",
+                    optionsResponseData
+                );
+
+                // Supports either a direct options object or a publicKey wrapper.
+                const publicKey =
+                    optionsResponseData.publicKey ?? optionsResponseData;
+
+                // 2. Validate and decode WebAuthn options.
+                publicKey.challenge = decodeBase64Url(
+                    publicKey.challenge, "challenge"
+                );
+
+                if (publicKey.allowCredentials !== undefined) {
+                    if (!Array.isArray(publicKey.allowCredentials)) {
+                        throw new Error(
+                            "The server returned an invalid allowCredentials list."
+                        );
+                    }
+
+                    publicKey.allowCredentials =
+                        publicKey.allowCredentials.map(item => ({
+                            ...item,
+                            id: decodeBase64Url(
+                                item.id, "credential ID"
+                            )
+                        }));
+                }
+
+                // 3. Ask the browser/authenticator to verify the passkey.
+                const credential = await navigator.credentials.get({
+                    publicKey: publicKey
+                });
+
+                if (!credential) {
+                    throw new Error("No passkey was selected.");
+                }
+
+                // 4. Serialize the assertion for the Java servlet.
+                const assertion = {
+                    id: credential.id,
+                    rawId: encodeBase64Url(credential.rawId),
+                    type: credential.type,
+                    response: {
+                        clientDataJSON: encodeBase64Url(
+                            credential.response.clientDataJSON
+                        ),
+                        authenticatorData: encodeBase64Url(
+                            credential.response.authenticatorData
+                        ),
+                        signature: encodeBase64Url(
+                            credential.response.signature
+                        ),
+                        userHandle: credential.response.userHandle
+                            ? encodeBase64Url(
+                                credential.response.userHandle
+                            )
+                            : null
+                    },
+                    clientExtensionResults:
+                        credential.getClientExtensionResults()
+                };
+
+                // 5. Send assertion to the verification servlet.
+                const verifyResponse = await fetch(
+                    contextPath + "/admin-passkey-login-verify",
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(assertion)
+                    }
+                );
+
+                const verifyText = await verifyResponse.text();
+                let result;
+
+                try {
+                    result = JSON.parse(verifyText);
+                } catch {
+                    console.error(
+                        "Passkey verification response:",
+                        verifyResponse.status,
+                        verifyText
+                    );
+
+                    throw new Error(
+                        "Passkey verification failed (HTTP " +
+                        verifyResponse.status +
+                        "). Check the browser console and Tomcat logs."
+                    );
+                }
+
+                if (!verifyResponse.ok || result.success !== true) {
+                    throw new Error(
+                        result.message || "Passkey verification failed."
+                    );
+                }
+
+                if (typeof result.redirect !== "string" ||
+                    result.redirect.length === 0) {
+                    throw new Error(
+                        "Login succeeded, but the server did not provide a dashboard URL."
+                    );
+                }
+
+                message.textContent =
+                    "Login successful. Opening dashboard...";
+
+                window.location.href =
+                    contextPath + "/" + result.redirect.replace(/^\/+/, "");
+
+            } catch (error) {
+                console.error("Admin passkey login error:", error);
+
+                message.textContent =
+                    error.message || "Passkey login failed. Please try again.";
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

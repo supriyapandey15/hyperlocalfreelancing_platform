@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSphere | Manage Jobs</title>
+
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+	rel="stylesheet">
+
+<style>
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0
+}
+
+body {
+	font-family: Poppins, sans-serif;
+	background: #f3f6fb;
+	color: #17233d
+}
+
+.layout {
+	display: flex;
+	min-height: 100vh
+}
+
+.sidebar {
+	width: 245px;
+	background: #101b35;
+	color: #fff;
+	padding: 28px 18px;
+	flex-shrink: 0
+}
+
+.brand {
+	font-size: 23px;
+	font-weight: 700;
+	margin: 0 10px 35px
+}
+
+.brand span {
+	color: #57b7ff
+}
+
+.nav a {
+	display: block;
+	color: #c4cee2;
+	text-decoration: none;
+	padding: 13px 14px;
+	border-radius: 9px;
+	margin: 7px 0;
+	font-size: 14px
+}
+
+.nav a:hover, .nav a.active {
+	background: #263b61;
+	color: #fff
+}
+
+main {
+	flex: 1;
+	min-width: 0;
+	padding: 32px
+}
+
+.top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	flex-wrap: wrap;
+	margin-bottom: 28px
+}
+
+h1 {
+	font-size: 26px
+}
+
+.sub {
+	font-size: 13px;
+	color: #71809a;
+	margin-top: 5px
+}
+
+.logout {
+	border: 0;
+	background: #fff;
+	color: #17233d;
+	padding: 10px 17px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-family: inherit
+}
+
+.panel {
+	background: #fff;
+	border-radius: 15px;
+	padding: 22px;
+	box-shadow: 0 5px 24px #20385b0b
+}
+
+.panel-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	flex-wrap: wrap;
+	margin-bottom: 20px
+}
+
+.panel h2 {
+	font-size: 17px
+}
+
+#search {
+	padding: 11px 13px;
+	border: 1px solid #dce3ee;
+	border-radius: 8px;
+	font: inherit;
+	font-size: 13px;
+	width: min(320px, 100%)
+}
+
+.table-wrap {
+	overflow-x: auto
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 700px
+}
+
+th, td {
+	text-align: left;
+	padding: 15px 12px;
+	border-bottom: 1px solid #edf0f6;
+	font-size: 13px
+}
+
+th {
+	color: #71809a;
+	background: #f8faff;
+	font-weight: 600
+}
+
+td {
+	color: #35435b;
+	max-width: 300px;
+	overflow-wrap: anywhere
+}
+
+.status {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 20px;
+	background: #eaf2ff;
+	color: #245bb5;
+	font-size: 11px
+}
+
+#message {
+	padding: 18px 0;
+	color: #71809a;
+	font-size: 13px
+}
+
+@media ( max-width :700px) {
+	.layout {
+		display: block
+	}
+	.sidebar {
+		width: 100%;
+		padding: 18px
+	}
+	.brand {
+		margin-bottom: 15px
+	}
+	.nav {
+		display: flex;
+		gap: 5px;
+		flex-wrap: wrap
+	}
+	.nav a {
+		padding: 9px;
+		font-size: 12px
+	}
+	main {
+		padding: 20px
+	}
+}
+</style>
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<div class="brand">
+				Skill<span>Sphere</span>
+			</div>
+			<nav class="nav">
+				<a href="admin-dashboard.html">Dashboard</a> <a
+					href="admin-users.html">Manage Users</a> <a class="active"
+					href="admin-jobs.html">Manage Jobs</a> <a
+					href="admin-applications.html">Applications</a>
+			</nav>
+		</aside>
+
+		<main>
+			<header class="top">
+				<div>
+					<h1>Manage Jobs</h1>
+					<p class="sub">View and search jobs posted on SkillSphere.</p>
+				</div>
+				<button class="logout" id="logoutBtn">Log out</button>
+			</header>
+
+			<section class="panel">
+				<div class="panel-head">
+					<h2>All Posted Jobs</h2>
+					<input id="search" type="search" placeholder="Search jobs..."
+						aria-label="Search jobs">
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th>Job ID</th>
+								<th>Job Title</th>
+								<th>Description</th>
+								<th>Status</th>
+								<th>Posted On</th>
+							</tr>
+						</thead>
+						<tbody id="jobsBody"></tbody>
+					</table>
+				</div>
+				<p id="message">Loading jobs...</p>
+			</section>
+		</main>
+	</div>
+
+	<script>
+const contextPath = (() => {
+  const path = window.location.pathname;
+  return path.substring(0, path.lastIndexOf("/"));
+})();
+
+let allJobs = [];
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+
+function renderJobs() {
+  const query = document.getElementById("search").value.toLowerCase().trim();
+  const filtered = allJobs.filter(job =>
+    [job.id, job.title, job.description, job.status, job.createdAt]
+      .some(value => String(value ?? "").toLowerCase().includes(query))
+  );
+
+  document.getElementById("jobsBody").innerHTML = filtered.map(job => `
+    <tr>
+      <td>${escapeHTML(job.id)}</td>
+      <td>${escapeHTML(job.title)}</td>
+      <td>${escapeHTML(job.description)}</td>
+      <td><span class="status">${escapeHTML(job.status || "Unknown")}</span></td>
+      <td>${escapeHTML(job.createdAt)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("message").textContent =
+    filtered.length ? `${filtered.length} job(s) found` :
+    "No matching jobs found.";
+}
+
+async function loadJobs() {
+  const message = document.getElementById("message");
+
+  try {
+    const response = await fetch(`${contextPath}/admin-jobs`, {
+      credentials: "same-origin"
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      window.location.href = `${contextPath}/admin-login.html`;
+      return;
+    }
+
+    if (!response.ok) throw new Error("Could not retrieve jobs.");
+
+    allJobs = await response.json();
+    if (!Array.isArray(allJobs)) throw new Error("Unexpected server response.");
+
+    renderJobs();
+  } catch (error) {
+    message.textContent = "Could not load jobs. Check the Eclipse console and servlet mapping.";
+  }
+}
+
+document.getElementById("search").addEventListener("input", renderJobs);
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await fetch(`${contextPath}/admin-logout`, {
+      method: "POST",
+      credentials: "same-origin"
+    });
+  } finally {
+    window.location.href = `${contextPath}/admin-login.html`;
+  }
+});
+
+loadJobs();
+</script>
+</body>
+</html>

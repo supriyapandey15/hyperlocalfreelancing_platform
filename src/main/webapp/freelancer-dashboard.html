@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Dashboard | SkillSphere</title>
+
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+	rel="stylesheet">
+
+<style>
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'Poppins', sans-serif;
+	background: #f5f7fb;
+	color: #263247;
+}
+
+header {
+	background: #172554;
+	color: white;
+	padding: 18px 6%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	flex-wrap: wrap;
+}
+
+.logo {
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.logo span {
+	color: #38bdf8;
+}
+
+.header-right {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+button {
+	font-family: inherit;
+	cursor: pointer;
+	border: none;
+	border-radius: 8px;
+	padding: 11px 17px;
+	font-weight: 600;
+}
+
+.logout {
+	background: #ef4444;
+	color: white;
+}
+
+main {
+	max-width: 1150px;
+	margin: 35px auto;
+	padding: 0 20px;
+}
+
+.welcome {
+	background: linear-gradient(120deg, #1d4ed8, #0891b2);
+	color: white;
+	border-radius: 18px;
+	padding: 30px;
+	margin-bottom: 25px;
+}
+
+.welcome h1 {
+	font-size: 28px;
+	margin-bottom: 8px;
+}
+
+.welcome p {
+	opacity: 0.95;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.card {
+	background: white;
+	padding: 23px;
+	border-radius: 14px;
+	box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.card h3 {
+	margin-bottom: 10px;
+	color: #172554;
+}
+
+.card p {
+	color: #64748b;
+	font-size: 14px;
+	line-height: 1.7;
+}
+
+.icon {
+	font-size: 28px;
+	margin-bottom: 12px;
+}
+
+.section-title {
+	margin-bottom: 16px;
+	font-size: 21px;
+}
+
+.action {
+	display: inline-block;
+	margin-top: 15px;
+	background: #2563eb;
+	color: white;
+	text-decoration: none;
+	padding: 10px 15px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.notice {
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	padding: 18px;
+	border-radius: 12px;
+	color: #1e40af;
+	margin-bottom: 25px;
+	line-height: 1.7;
+}
+
+footer {
+	text-align: center;
+	color: #64748b;
+	padding: 25px 15px;
+	font-size: 13px;
+}
+
+@media ( max-width : 600px) {
+	header {
+		padding: 16px 5%;
+	}
+	.welcome h1 {
+		font-size: 23px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<header>
+		<div class="logo">
+			Skill<span>Sphere</span>
+		</div>
+
+		<div class="header-right">
+			<span id="headerName">Freelancer</span>
+			<button class="logout" id="logoutBtn">Logout</button>
+		</div>
+	</header>
+
+	<main>
+		<section class="welcome">
+			<h1>
+				Welcome, <span id="welcomeName">Freelancer</span>!
+			</h1>
+			<p>Manage your services, discover opportunities and grow your
+				freelance career.</p>
+		</section>
+
+		<div class="notice" id="accountNotice">Checking your login
+			session...</div>
+
+		<h2 class="section-title">Your Workspace</h2>
+
+		<section class="grid">
+			<article class="card">
+				<div class="icon">🔎</div>
+				<h3>Find Jobs</h3>
+				<p>Explore local service requests and find opportunities that
+					match your skills.</p>
+				<a class="action" href="find-jobs.html">Explore Jobs</a>
+			</article>
+
+			<article class="card">
+				<div class="icon">🛠️</div>
+				<h3>My Services</h3>
+				<p>Add and manage the services you offer to customers in your
+					area.</p>
+				<a class="action" href="my-services.html">Manage Services</a>
+			</article>
+
+			<article class="card">
+				<div class="icon">📅</div>
+				<h3>My Bookings</h3>
+				<p>Review customer bookings and keep track of your work
+					schedule.</p>
+				<a class="action" href="freelancer-bookings.html">View Bookings</a>
+			</article>
+
+			<article class="card">
+				<div class="icon">👤</div>
+				<h3>My Profile</h3>
+				<p>Keep your profile details up to date so customers can learn
+					about you.</p>
+				<a class="action" href="freelancer-profile.html">View Profile</a>
+			</article>
+		</section>
+
+		<section class="card">
+			<h3>Getting Started</h3>
+			<p>Complete your profile, add the services you provide and keep
+				your availability updated. This will help local customers discover
+				you.</p>
+		</section>
+	</main>
+
+	<footer> © 2026 SkillSphere | Connecting Local Talent with
+		Opportunities </footer>
+
+	<script>
+    "use strict";
+
+    function getContextPath() {
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        return parts.length > 0 ? "/" + parts[0] : "";
+    }
+
+    async function checkFreelancerSession() {
+        const notice = document.getElementById("accountNotice");
+
+        try {
+            const response = await fetch(getContextPath() + "/session-check", {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store"
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                window.location.replace("freelancer-login.html");
+                return;
+            }
+
+            if (!response.ok) {
+                notice.textContent =
+                    "Unable to verify your session. Please log in again.";
+                return;
+            }
+
+            const user = await response.json();
+
+            if (user.role !== "FREELANCER") {
+                window.location.replace("customer-login.html");
+                return;
+            }
+
+            const name = user.name || "Freelancer";
+            document.getElementById("headerName").textContent = name;
+            document.getElementById("welcomeName").textContent = name;
+
+            notice.textContent =
+                "You are logged in successfully. Your freelancer workspace is ready.";
+        } catch (error) {
+            console.error("Session check failed:", error);
+            notice.textContent =
+                "Could not connect to the server. Check that Tomcat is running.";
+        }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async function () {
+        try {
+            await fetch(getContextPath() + "/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.replace("freelancer-login.html");
+        }
+    });
+
+    checkFreelancerSession();
+</script>
+
+</body>
+</html>

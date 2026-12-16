@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="same-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard | SkillSphere</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+	--primary: #7357f5;
+	--primary-dark: #5b40dc;
+	--bg: #f5f6fb;
+	--surface: #fff;
+	--text: #20243a;
+	--muted: #858ba3;
+	--border: #e9eaf2;
+	--sidebar: #17172b;
+	--danger: #e5484d;
+	--success: #17865b;
+	--radius: 16px;
+	--shadow: 0 8px 30px rgba(32, 36, 58, .05);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Inter, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	min-height: 100vh;
+}
+
+button, a {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+a {
+	text-decoration: none;
+}
+
+button:disabled {
+	opacity: .6;
+	cursor: not-allowed;
+}
+
+.layout {
+	min-height: 100vh;
+}
+
+.sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	z-index: 20;
+	width: 250px;
+	background: var(--sidebar);
+	color: white;
+	padding: 28px 18px;
+	display: flex;
+	flex-direction: column;
+	transition: transform .25s ease;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 10px 34px;
+	color: white;
+	font-size: 21px;
+	font-weight: 800;
+	letter-spacing: -.7px;
+}
+
+.brand-icon {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 13px;
+	background: linear-gradient(135deg, #9278ff, #6546e8);
+}
+
+.brand-name span {
+	color: #a795ff;
+}
+
+.nav-heading {
+	padding: 0 12px;
+	margin: 8px 0 12px;
+	color: #8586a5;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+}
+
+.nav-list {
+	list-style: none;
+	display: grid;
+	gap: 7px;
+}
+
+.nav-link {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	min-height: 47px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 11px;
+	background: transparent;
+	color: #b7b7ce;
+	font-size: 13px;
+	font-weight: 600;
+	transition: .2s ease;
+}
+
+.nav-link i {
+	width: 18px;
+	text-align: center;
+}
+
+.nav-link:hover, .nav-link.active {
+	background: rgba(133, 106, 255, .17);
+	color: white;
+}
+
+.nav-link.active {
+	box-shadow: inset 3px 0 #a18cff;
+}
+
+.sidebar-bottom {
+	margin-top: auto;
+	padding-top: 24px;
+}
+
+.admin-mini {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding: 15px 8px;
+	margin-bottom: 10px;
+	border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.avatar {
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	border-radius: 12px;
+	display: grid;
+	place-items: center;
+	color: white;
+	background: linear-gradient(135deg, #8f78ff, #6046dc);
+	font-weight: 800;
+}
+
+.admin-mini strong {
+	display: block;
+	font-size: 12px;
+	margin-bottom: 5px;
+	overflow-wrap: anywhere;
+}
+
+.admin-mini small {
+	color: #a5a5c1;
+	font-size: 10px;
+}
+
+.logout-link {
+	width: 100%;
+	text-align: left;
+}
+
+.main {
+	min-height: 100vh;
+	margin-left: 250px;
+}
+
+.topbar {
+	min-height: 88px;
+	padding: 20px 34px;
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+}
+
+.topbar-left {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.topbar-right {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.menu-button {
+	display: none;
+	border: 0;
+	background: #f1efff;
+	color: var(--primary);
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+}
+
+.eyebrow {
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 600;
+	margin-bottom: 7px;
+}
+
+h1 {
+	font-size: 23px;
+	letter-spacing: -.8px;
+}
+
+.status-pill {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 13px;
+	border: 1px solid #d9f1e4;
+	background: #f0fbf5;
+	color: var(--success);
+	border-radius: 30px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.status-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #21aa70;
+}
+
+.top-logout {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 11px 15px;
+	border: 1px solid #f5dfe0;
+	border-radius: 10px;
+	background: white;
+	color: var(--danger);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.top-logout:hover {
+	background: #fff5f5;
+}
+
+.content {
+	padding: 32px 34px;
+	max-width: 1500px;
+	margin: 0 auto;
+}
+
+.welcome {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.welcome h2 {
+	font-size: 25px;
+	letter-spacing: -.8px;
+	margin-bottom: 10px;
+}
+
+.welcome p {
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.date-label {
+	padding: 12px 15px;
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: 11px;
+	color: #656b82;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.section-title {
+	font-size: 16px;
+	font-weight: 800;
+	margin-bottom: 17px;
+}
+
+.stats-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.stat-card {
+	padding: 23px;
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	min-width: 0;
+}
+
+.stat-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 25px;
+}
+
+.stat-label {
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.stat-icon {
+	display: grid;
+	place-items: center;
+	width: 43px;
+	height: 43px;
+	border-radius: 13px;
+	font-size: 17px;
+}
+
+.icon-purple {
+	color: #7454ed;
+	background: #f0edff;
+}
+
+.icon-blue {
+	color: #3478db;
+	background: #eaf3ff;
+}
+
+.icon-orange {
+	color: #db8530;
+	background: #fff3e6;
+}
+
+.stat-value {
+	font-size: 34px;
+	font-weight: 800;
+	letter-spacing: -1.2px;
+	margin-bottom: 10px;
+	overflow-wrap: anywhere;
+}
+
+.stat-description {
+	font-size: 11px;
+	color: var(--muted);
+	line-height: 1.6;
+}
+
+.panel {
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 24px;
+	margin-bottom: 22px;
+}
+
+.panel-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 15px;
+	margin-bottom: 21px;
+}
+
+.panel-heading h3 {
+	font-size: 15px;
+	font-weight: 800;
+}
+
+.panel-heading p {
+	color: var(--muted);
+	font-size: 11px;
+	margin-top: 7px;
+}
+
+.refresh-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid var(--border);
+	border-radius: 9px;
+	background: white;
+	color: #555b73;
+	padding: 10px 12px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.refresh-button:hover {
+	border-color: var(--primary);
+	color: var(--primary);
+}
+
+.message {
+	padding: 13px 15px;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.6;
+	background: #f5f5fb;
+	color: #696e84;
+}
+
+.message.success {
+	background: #effaf4;
+	color: #18764f;
+}
+
+.message.error {
+	background: #fff1f1;
+	color: #b12c36;
+}
+
+.message.loading {
+	background: #f2efff;
+	color: #6046dc;
+}
+
+.quick-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 15px;
+}
+
+.quick-link {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	padding: 18px;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	color: var(--text);
+	transition: .2s ease;
+}
+
+.quick-link:hover {
+	border-color: #c8bfff;
+	background: #faf9ff;
+	transform: translateY(-2px);
+}
+
+.quick-link>i {
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	display: grid;
+	place-items: center;
+	background: #f0edff;
+	color: var(--primary);
+	flex-shrink: 0;
+}
+
+.quick-link strong {
+	display: block;
+	font-size: 12px;
+	margin-bottom: 6px;
+}
+
+.quick-link small {
+	display: block;
+	color: var(--muted);
+	font-size: 10px;
+	line-height: 1.5;
+}
+
+.footer {
+	text-align: center;
+	color: var(--muted);
+	font-size: 11px;
+	padding: 15px 0 5px;
+}
+
+.sidebar-overlay {
+	display: none;
+}
+
+@media ( max-width : 1100px) {
+	.stats-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.quick-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media ( max-width : 760px) {
+	.sidebar {
+		transform: translateX(-100%);
+	}
+	.sidebar.open {
+		transform: translateX(0);
+	}
+	.sidebar-overlay.show {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 15;
+		background: rgba(15, 15, 35, .45);
+	}
+	.main {
+		margin-left: 0;
+	}
+	.menu-button {
+		display: inline-grid;
+		place-items: center;
+	}
+	.topbar {
+		padding: 17px 18px;
+		min-height: 76px;
+	}
+	.topbar-right {
+		gap: 8px;
+	}
+	.status-pill {
+		display: none;
+	}
+	.top-logout {
+		padding: 10px;
+	}
+	.content {
+		padding: 25px 18px;
+	}
+	.welcome {
+		flex-direction: column;
+	}
+	.welcome h2 {
+		font-size: 22px;
+	}
+	.date-label {
+		white-space: normal;
+	}
+	.stats-grid {
+		grid-template-columns: 1fr;
+		gap: 13px;
+	}
+	.stat-card {
+		padding: 20px;
+	}
+	.stat-top {
+		margin-bottom: 17px;
+	}
+	.panel {
+		padding: 19px;
+	}
+}
+
+@media ( max-width : 420px) {
+	h1 {
+		font-size: 18px;
+	}
+	.eyebrow {
+		font-size: 10px;
+	}
+	.top-logout span {
+		display: none;
+	}
+	.panel-heading {
+		align-items: flex-start;
+	}
+}
+</style>
+</head>
+
+<body>
+	<div class="layout">
+
+		<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+		<aside class="sidebar" id="sidebar">
+			<a class="brand" href="admin-dashboard.html"
+				aria-label="SkillSphere Admin Home"> <span class="brand-icon"><i
+					class="fa-solid fa-layer-group"></i></span> <span class="brand-name">Skill<span>Sphere</span></span>
+			</a>
+
+			<div class="nav-heading">Administration</div>
+
+			<nav aria-label="Admin navigation">
+				<ul class="nav-list">
+					<li><a class="nav-link active" href="admin-dashboard.html">
+							<i class="fa-solid fa-chart-pie"></i> Dashboard
+					</a></li>
+					<li><a class="nav-link" href="admin-users.html"> <i
+							class="fa-solid fa-users"></i> Manage Users
+					</a></li>
+					<li><a class="nav-link" href="admin-jobs.html"> <i
+							class="fa-solid fa-briefcase"></i> Manage Jobs
+					</a></li>
+					<li><a class="nav-link" href="admin-applications.html"> <i
+							class="fa-solid fa-file-lines"></i> Applications
+					</a></li>
+				</ul>
+			</nav>
+
+			<div class="sidebar-bottom">
+				<div class="admin-mini">
+					<div class="avatar">
+						<i class="fa-solid fa-user-shield"></i>
+					</div>
+					<div>
+						<strong id="adminName">Administrator</strong> <small>Platform
+							Admin</small>
+					</div>
+				</div>
+
+				<button type="button" class="nav-link logout-link" id="logoutLink">
+					<i class="fa-solid fa-right-from-bracket"></i> Logout
+				</button>
+			</div>
+		</aside>
+
+		<main class="main">
+			<header class="topbar">
+				<div class="topbar-left">
+					<button type="button" class="menu-button" id="menuButton"
+						aria-label="Open navigation" aria-expanded="false">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div>
+						<div class="eyebrow">SKILLSPHERE / ADMINISTRATION</div>
+						<h1>Admin Dashboard</h1>
+					</div>
+				</div>
+
+				<div class="topbar-right">
+					<div class="status-pill">
+						<span class="status-dot"></span> Secure session
+					</div>
+					<button type="button" class="top-logout" id="logoutButton">
+						<i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+					</button>
+				</div>
+			</header>
+
+			<section class="content">
+				<div class="welcome">
+					<div>
+						<h2>
+							Welcome back, <span id="welcomeName">Administrator</span>!
+						</h2>
+						<p>Monitor users, job postings, and applications across your
+							SkillSphere hyperlocal freelancing platform.</p>
+					</div>
+					<div class="date-label">
+						<i class="fa-regular fa-calendar"></i> <span id="currentDate">Loading
+							date...</span>
+					</div>
+				</div>
+
+				<h2 class="section-title">Platform Overview</h2>
+
+				<div class="stats-grid">
+					<article class="stat-card">
+						<div class="stat-top">
+							<span class="stat-label">Total Registered Users</span> <span
+								class="stat-icon icon-purple"> <i
+								class="fa-solid fa-users"></i>
+							</span>
+						</div>
+						<div class="stat-value" id="totalUsers">—</div>
+						<p class="stat-description">Registered customers and
+							freelancers.</p>
+					</article>
+
+					<article class="stat-card">
+						<div class="stat-top">
+							<span class="stat-label">Total Job Postings</span> <span
+								class="stat-icon icon-blue"> <i
+								class="fa-solid fa-briefcase"></i>
+							</span>
+						</div>
+						<div class="stat-value" id="totalJobs">—</div>
+						<p class="stat-description">Jobs posted on the platform.</p>
+					</article>
+
+					<article class="stat-card">
+						<div class="stat-top">
+							<span class="stat-label">Total Applications</span> <span
+								class="stat-icon icon-orange"> <i
+								class="fa-solid fa-file-circle-check"></i>
+							</span>
+						</div>
+						<div class="stat-value" id="totalApplications">—</div>
+						<p class="stat-description">Applications submitted by
+							freelancers.</p>
+					</article>
+				</div>
+
+				<section class="panel">
+					<div class="panel-heading">
+						<div>
+							<h3>Dashboard Status</h3>
+							<p>Live information retrieved from the server.</p>
+						</div>
+						<button type="button" class="refresh-button" id="refreshButton">
+							<i class="fa-solid fa-rotate"></i> Refresh
+						</button>
+					</div>
+					<div class="message loading" id="statsMessage" role="status"
+						aria-live="polite">Verifying administrator session...</div>
+				</section>
+
+				<section class="panel">
+					<div class="panel-heading">
+						<div>
+							<h3>Quick Access</h3>
+							<p>Navigate to the main administration sections.</p>
+						</div>
+					</div>
+
+					<div class="quick-grid">
+						<a class="quick-link" href="admin-users.html"> <i
+							class="fa-solid fa-users-gear"></i> <span> <strong>Manage
+									Users</strong> <small>Review registered platform users.</small>
+						</span>
+						</a> <a class="quick-link" href="admin-jobs.html"> <i
+							class="fa-solid fa-list-check"></i> <span> <strong>Manage
+									Jobs</strong> <small>Review available job postings.</small>
+						</span>
+						</a> <a class="quick-link" href="admin-applications.html"> <i
+							class="fa-solid fa-file-circle-check"></i> <span> <strong>Applications</strong>
+								<small>Review freelancer applications.</small>
+						</span>
+						</a>
+					</div>
+				</section>
+
+				<footer class="footer">
+					<span id="currentYear"></span> SkillSphere. Administration
+					Dashboard.
+				</footer>
+			</section>
+		</main>
+	</div>
+
+	<script>
+"use strict";
+
+/*
+ * Required backend endpoints:
+ * GET  /admin-session -> {"authenticated":true,"role":"ADMIN","name":"Admin"}
+ * GET  /admin-stats   -> {"users":10,"jobs":5,"applications":8}
+ * POST /admin-logout  -> invalidates the administrator's HTTP session
+ *
+ * The server must authenticate the session only after successful
+ * password AND passkey verification.
+ */
+
+const contextPath = (() => {
+    const segments = window.location.pathname.split("/").filter(Boolean);
+    return segments.length ? "/" + segments[0] : "";
+})();
+
+const loginUrl = contextPath + "/admin-login.html";
+
+const elements = {
+    adminName: document.getElementById("adminName"),
+    welcomeName: document.getElementById("welcomeName"),
+    totalUsers: document.getElementById("totalUsers"),
+    totalJobs: document.getElementById("totalJobs"),
+    totalApplications: document.getElementById("totalApplications"),
+    statsMessage: document.getElementById("statsMessage"),
+    logoutButton: document.getElementById("logoutButton"),
+    logoutLink: document.getElementById("logoutLink"),
+    refreshButton: document.getElementById("refreshButton"),
+    sidebar: document.getElementById("sidebar"),
+    menuButton: document.getElementById("menuButton"),
+    sidebarOverlay: document.getElementById("sidebarOverlay")
+};
+
+let isLoggingOut = false;
+let redirectingToLogin = false;
+
+function showMessage(message, type) {
+    elements.statsMessage.textContent = message;
+    elements.statsMessage.className = "message " + type;
+}
+
+function redirectToLogin() {
+    if (redirectingToLogin) return;
+    redirectingToLogin = true;
+    window.location.replace(loginUrl);
+}
+
+async function requestJson(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        cache: "no-store",
+        ...options,
+        headers: {
+            "Accept": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+        redirectToLogin();
+        throw new Error("Your administrator session has expired.");
+    }
+
+    if (!response.ok) {
+        throw new Error("Server request failed (HTTP " + response.status + ").");
+    }
+
+    return response.json();
+}
+
+async function checkAdminSession() {
+    try {
+        const data = await requestJson(contextPath + "/admin-session", {
+            method: "GET"
+        });
+
+        if (
+            data.authenticated !== true ||
+            String(data.role || "").toUpperCase() !== "ADMIN"
+        ) {
+            redirectToLogin();
+            return false;
+        }
+
+        const name = data.name || "Administrator";
+        elements.adminName.textContent = name;
+        elements.welcomeName.textContent = name;
+
+        return true;
+    } catch (error) {
+        console.error("Admin session verification failed:", error);
+
+        if (error.message !== "Your administrator session has expired.") {
+            showMessage(
+                "Unable to verify your session. Check the /admin-session servlet and Tomcat console.",
+                "error"
+            );
+        }
+
+        return false;
+    }
+}
+
+async function loadAdminStats() {
+    elements.refreshButton.disabled = true;
+    showMessage("Loading platform statistics...", "loading");
+
+    try {
+        const stats = await requestJson(contextPath + "/admin-stats", {
+            method: "GET"
+        });
+
+        const values = [stats.users, stats.jobs, stats.applications];
+
+        if (!values.every(value =>
+            typeof value === "number" &&
+            Number.isFinite(value) &&
+            value >= 0
+        )) {
+            throw new Error("The statistics response contains invalid values.");
+        }
+
+        elements.totalUsers.textContent = stats.users.toLocaleString();
+        elements.totalJobs.textContent = stats.jobs.toLocaleString();
+        elements.totalApplications.textContent =
+            stats.applications.toLocaleString();
+
+        showMessage("Platform statistics loaded successfully.", "success");
+    } catch (error) {
+        console.error("Unable to load admin statistics:", error);
+
+        if (error.message !== "Your administrator session has expired.") {
+            showMessage(
+                "Statistics could not be loaded. Check the /admin-stats servlet and Tomcat console.",
+                "error"
+            );
+        }
+    } finally {
+        elements.refreshButton.disabled = false;
+    }
+}
+
+async function initializeDashboard() {
+    const authenticated = await checkAdminSession();
+
+    if (authenticated) {
+        await loadAdminStats();
+    }
+}
+
+async function logout() {
+    if (isLoggingOut) return;
+
+    isLoggingOut = true;
+    elements.logoutButton.disabled = true;
+    elements.logoutLink.disabled = true;
+    elements.refreshButton.disabled = true;
+
+    showMessage("Signing out securely...", "loading");
+
+    try {
+        const response = await fetch(contextPath + "/admin-logout", {
+            method: "POST",
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Logout failed (HTTP " + response.status + ").");
+        }
+
+        window.location.replace(loginUrl);
+    } catch (error) {
+        console.error("Admin logout failed:", error);
+
+        isLoggingOut = false;
+        elements.logoutButton.disabled = false;
+        elements.logoutLink.disabled = false;
+        elements.refreshButton.disabled = false;
+
+        showMessage(
+            "Logout failed. Check whether the /admin-logout servlet is running.",
+            "error"
+        );
+    }
+}
+
+function closeMobileSidebar() {
+    elements.sidebar.classList.remove("open");
+    elements.sidebarOverlay.classList.remove("show");
+    elements.menuButton.setAttribute("aria-expanded", "false");
+}
+
+elements.logoutButton.addEventListener("click", logout);
+elements.logoutLink.addEventListener("click", logout);
+
+elements.refreshButton.addEventListener("click", async () => {
+    if (await checkAdminSession()) {
+        await loadAdminStats();
+    }
+});
+
+elements.menuButton.addEventListener("click", () => {
+    const isOpen = elements.sidebar.classList.toggle("open");
+    elements.sidebarOverlay.classList.toggle("show", isOpen);
+    elements.menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+elements.sidebarOverlay.addEventListener("click", closeMobileSidebar);
+
+document.querySelectorAll(".sidebar .nav-link").forEach(link => {
+    link.addEventListener("click", closeMobileSidebar);
+});
+
+document.getElementById("currentDate").textContent =
+    new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    }).format(new Date());
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+initializeDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | SkillSphere</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	min-height: 100vh;
+	background: #0f172a;
+	display: flex;
+	flex-direction: column;
+	color: #172554;
+}
+
+header {
+	padding: 18px 7%;
+	background: #111c33;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid #263449;
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+}
+
+.logo-icon {
+	width: 43px;
+	height: 43px;
+	background: linear-gradient(135deg, #818cf8, #4f46e5);
+	color: white;
+	display: grid;
+	place-items: center;
+	border-radius: 12px;
+	font-size: 23px;
+	font-weight: bold;
+}
+
+.logo h1 {
+	color: white;
+	font-size: 23px;
+}
+
+.logo p {
+	color: #94a3b8;
+	font-size: 11px;
+}
+
+header .home {
+	color: #c7d2fe;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+main {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 35px 18px;
+	background: radial-gradient(ellipse at top, #26365a 0%, #0f172a 60%);
+}
+
+.login-card {
+	width: 100%;
+	max-width: 430px;
+	background: white;
+	padding: 36px;
+	border-radius: 16px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.admin-icon {
+	width: 67px;
+	height: 67px;
+	margin: 0 auto 18px;
+	display: grid;
+	place-items: center;
+	border-radius: 18px;
+	background: #eef2ff;
+	color: #4338ca;
+	font-size: 32px;
+}
+
+h2 {
+	text-align: center;
+	font-size: 27px;
+	margin-bottom: 8px;
+}
+
+.subtitle {
+	text-align: center;
+	color: #64748b;
+	font-size: 14px;
+	margin-bottom: 27px;
+	line-height: 1.6;
+}
+
+.security-note {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 9px;
+	padding: 12px;
+	margin-bottom: 22px;
+	color: #475569;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.field {
+	margin-bottom: 19px;
+}
+
+label {
+	display: block;
+	font-size: 14px;
+	font-weight: bold;
+	margin-bottom: 7px;
+}
+
+input {
+	width: 100%;
+	padding: 13px;
+	border: 1px solid #cbd5e1;
+	border-radius: 9px;
+	font-size: 14px;
+	outline: none;
+}
+
+input:focus {
+	border-color: #6366f1;
+	box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+.password-wrap {
+	position: relative;
+}
+
+.password-wrap input {
+	padding-right: 65px;
+}
+
+.toggle-password {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	color: #4338ca;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.login-btn {
+	width: 100%;
+	padding: 14px;
+	border: none;
+	border-radius: 9px;
+	background: #4338ca;
+	color: white;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.login-btn:hover {
+	background: #3730a3;
+}
+
+.login-btn:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+#formMessage {
+	text-align: center;
+	font-size: 13px;
+	line-height: 1.5;
+	margin-bottom: 14px;
+}
+
+.back-link {
+	display: block;
+	text-align: center;
+	margin-top: 23px;
+	color: #4338ca;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+footer {
+	background: #111c33;
+	text-align: center;
+	padding: 17px;
+	color: #94a3b8;
+	font-size: 12px;
+}
+
+@media ( max-width : 480px) {
+	.login-card {
+		padding: 27px 21px;
+	}
+	header {
+		padding: 15px 5%;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<header>
+		<a href="index.html" class="logo">
+			<div class="logo-icon">S</div>
+			<div>
+				<h1>SkillSphere</h1>
+				<p>Administration Portal</p>
+			</div>
+		</a> <a href="index.html" class="home">← Home</a>
+	</header>
+
+	<main>
+		<section class="login-card">
+
+			<div class="admin-icon">🔐</div>
+
+			<h2>Administrator Login</h2>
+
+			<p class="subtitle">Sign in to manage the SkillSphere platform.</p>
+
+			<div class="security-note">🔒 Restricted access. Only
+				authorized administrator accounts can sign in.</div>
+
+			<form id="adminLoginForm">
+
+				<div class="field">
+					<label for="username">Admin Username</label> <input type="text"
+						id="username" name="username" placeholder="skilladmin"
+						autocomplete="username" required>
+				</div>
+
+				<div class="field">
+					<label for="password">Password</label>
+
+					<div class="password-wrap">
+						<input type="password" id="password" name="password"
+							placeholder="Enter administrator password"
+							autocomplete="current-password" required>
+
+						<button type="button" class="toggle-password" id="togglePassword"
+							aria-label="Show password">
+							Show</button>
+					</div>
+				</div>
+
+				<p id="formMessage" role="status" aria-live="polite"></p>
+
+				<button type="submit" class="login-btn" id="loginButton">
+					Continue to Passkey</button>
+
+			</form>
+
+			<a href="index.html" class="back-link"> Return to SkillSphere
+				Home </a>
+
+		</section>
+	</main>
+
+	<footer>
+		© <span id="year"></span> SkillSphere. Authorized use only.
+	</footer>
+
+	<script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        const form = document.getElementById("adminLoginForm");
+        const message = document.getElementById("formMessage");
+        const button = document.getElementById("loginButton");
+        const password = document.getElementById("password");
+        const username = document.getElementById("username");
+        const togglePassword = document.getElementById("togglePassword");
+
+        // Supports deployment under a context path, such as
+        // /hyperlocalfreelancing.
+        const path = window.location.pathname;
+        const contextPath = path.substring(0, path.lastIndexOf("/"));
+
+        togglePassword.addEventListener("click", function () {
+            const isVisible = password.type === "text";
+
+            password.type = isVisible ? "password" : "text";
+            this.textContent = isVisible ? "Show" : "Hide";
+
+            this.setAttribute(
+                "aria-label",
+                isVisible ? "Show password" : "Hide password"
+            );
+        });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            message.textContent = "";
+            button.disabled = true;
+            button.textContent = "Verifying credentials...";
+
+            try {
+                const data = new URLSearchParams();
+
+                data.set("username", username.value.trim());
+                data.set("password", password.value);
+
+                const response = await fetch(
+                    contextPath + "/admin-login",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded;charset=UTF-8"
+                        },
+                        body: data.toString(),
+                        credentials: "same-origin"
+                    }
+                );
+
+                const result = (await response.text()).trim();
+
+                if (response.ok && result === "PASSWORD_VERIFIED") {
+                    message.style.color = "#15803d";
+                    message.textContent =
+                        "Password verified. Continue with your registered passkey.";
+
+                    button.textContent = "Opening passkey verification...";
+
+                    // UPDATED: Open the passkey LOGIN page,
+                    // not the passkey REGISTRATION page.
+                    window.location.href =
+                        contextPath + "/admin-passkey-login.html";
+
+                    return;
+                }
+
+                message.style.color = "#dc2626";
+
+                if (result === "INVALID_CREDENTIALS") {
+                    message.textContent =
+                        "Invalid administrator username or password.";
+                } else if (result === "MISSING_FIELDS") {
+                    message.textContent =
+                        "Please enter both username and password.";
+                } else {
+                    message.textContent =
+                        "Login failed. Please try again or check the server logs.";
+
+                    console.error(
+                        "Admin login failed:",
+                        response.status,
+                        result
+                    );
+                }
+
+            } catch (error) {
+                message.style.color = "#dc2626";
+                message.textContent =
+                    "Unable to connect to the server. Please try again.";
+
+                console.error("Admin login request failed:", error);
+
+            } finally {
+                // Keep the loading state while the browser navigates.
+                if (button.textContent !==
+                        "Opening passkey verification...") {
+                    button.disabled = false;
+                    button.textContent = "Continue to Passkey";
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

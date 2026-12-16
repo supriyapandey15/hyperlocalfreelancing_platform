@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSphere - Admin Passkey Setup</title>
+
+<style>
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+	font-family: Arial, sans-serif;
+	background: #f3f5fb;
+	color: #20243a;
+}
+
+.container {
+	width: 100%;
+	max-width: 460px;
+	padding: 32px;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+	margin-top: 0;
+	color: #4938a8;
+	font-size: 26px;
+}
+
+p {
+	line-height: 1.6;
+	color: #5c6275;
+}
+
+label {
+	display: block;
+	margin: 22px 0 8px;
+	font-weight: bold;
+}
+
+input {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #cbd0df;
+	border-radius: 8px;
+	font-size: 15px;
+}
+
+button {
+	width: 100%;
+	margin-top: 20px;
+	padding: 13px;
+	border: none;
+	border-radius: 8px;
+	background: #4938a8;
+	color: white;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+#status {
+	margin-top: 20px;
+	padding: 12px;
+	border-radius: 8px;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	display: none;
+}
+
+#status.show {
+	display: block;
+}
+
+#status.error {
+	background: #fff0f0;
+	color: #a21d2b;
+}
+
+#status.success {
+	background: #eaf8ef;
+	color: #176c35;
+}
+
+#status.info {
+	background: #eef2ff;
+	color: #343b86;
+}
+
+.notice {
+	margin-top: 20px;
+	font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+	<main class="container">
+		<h1>SkillSphere Admin</h1>
+
+		<p>Register the initial administrator passkey. Use this page only
+			during the authorized first-time setup.</p>
+
+		<form id="setupForm">
+			<label for="setupSecret">One-time setup secret</label> <input
+				type="password" id="setupSecret" name="setupSecret"
+				autocomplete="off" required placeholder="Enter your setup secret">
+
+			<button type="submit" id="registerButton">Authorize Setup
+				and Register Passkey</button>
+		</form>
+
+		<div id="status" role="status" aria-live="polite"></div>
+
+		<p class="notice">Keep your setup secret private. Do not share it
+			or put it in your source code.</p>
+	</main>
+
+	<script>
+        "use strict";
+
+        const form = document.getElementById("setupForm");
+        const secretInput = document.getElementById("setupSecret");
+        const button = document.getElementById("registerButton");
+        const statusBox = document.getElementById("status");
+
+        // Works when the application is deployed under a context path.
+        const contextPath =
+            window.location.pathname.substring(
+                0, window.location.pathname.lastIndexOf("/")
+            );
+
+        function showStatus(message, type) {
+            statusBox.textContent = message;
+            statusBox.className = "show " + type;
+        }
+
+        function base64UrlToBytes(value) {
+            const base64 = value
+                .replace(/-/g, "+")
+                .replace(/_/g, "/");
+
+            const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+            const binary = atob(padded);
+            const bytes = new Uint8Array(binary.length);
+
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+
+            return bytes;
+        }
+
+        function bytesToBase64Url(value) {
+            const bytes = new Uint8Array(value);
+            let binary = "";
+
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+
+            return btoa(binary)
+                .replace(/\+/g, "-")
+                .replace(/\//g, "_")
+                .replace(/=+$/g, "");
+        }
+
+        async function postForm(url, data) {
+            const response = await fetch(contextPath + url, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: new URLSearchParams(data)
+            });
+
+            const text = await response.text();
+            let result;
+
+            try {
+                result = JSON.parse(text);
+            } catch (error) {
+                throw new Error("The server returned an invalid response.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result.error || "Request failed.");
+            }
+
+            return result;
+        }
+
+        async function postJson(url, data) {
+            const response = await fetch(contextPath + url, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const text = await response.text();
+            let result;
+
+            try {
+                result = JSON.parse(text);
+            } catch (error) {
+                throw new Error("The server returned an invalid response.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result.error || "Request failed.");
+            }
+
+            return result;
+        }
+
+        async function registerPasskey(secret) {
+            if (!window.isSecureContext || !window.PublicKeyCredential ||
+                !navigator.credentials) {
+                throw new Error(
+                    "Passkeys are not supported in this browser or context. " +
+                    "Use a current browser on http://localhost:8080."
+                );
+            }
+
+            showStatus("Authorizing initial enrollment...", "info");
+
+            // 1. Authorize enrollment using the server-side setup secret.
+            await postForm("/admin-passkey-setup-authorize", {
+                setupSecret: secret
+            });
+
+            showStatus(
+                "Authorization successful. Requesting registration options...",
+                "info"
+            );
+
+            // 2. Request server-generated WebAuthn registration options.
+            const optionsResponse = await postJson(
+                "/admin-passkey-registration-options", {}
+            );
+
+            const publicKey = optionsResponse.publicKey;
+
+            if (!publicKey || !publicKey.challenge || !publicKey.user) {
+                throw new Error("Registration options are incomplete.");
+            }
+
+            // Decode the Base64URL fields into the binary data expected
+            // by navigator.credentials.create().
+            publicKey.challenge = base64UrlToBytes(publicKey.challenge);
+            publicKey.user.id = base64UrlToBytes(publicKey.user.id);
+
+            if (publicKey.excludeCredentials) {
+                publicKey.excludeCredentials =
+                    publicKey.excludeCredentials.map(function (item) {
+                        return {
+                            ...item,
+                            id: base64UrlToBytes(item.id)
+                        };
+                    });
+            }
+
+            showStatus(
+                "Follow your browser or authenticator prompts to create " +
+                "your passkey.",
+                "info"
+            );
+
+            // 3. Ask the browser/authenticator to create the credential.
+            const credential = await navigator.credentials.create({
+                publicKey: publicKey
+            });
+
+            if (!credential) {
+                throw new Error("Passkey registration was cancelled.");
+            }
+
+            // 4. Serialize the binary response as Base64URL for the server.
+            const registrationResponse = {
+                id: credential.id,
+                rawId: bytesToBase64Url(credential.rawId),
+                type: credential.type,
+                response: {
+                    clientDataJSON: bytesToBase64Url(
+                        credential.response.clientDataJSON
+                    ),
+                    attestationObject: bytesToBase64Url(
+                        credential.response.attestationObject
+                    )
+                },
+                clientExtensionResults:
+                    credential.getClientExtensionResults()
+            };
+
+            if (credential.authenticatorAttachment) {
+                registrationResponse.authenticatorAttachment =
+                    credential.authenticatorAttachment;
+            }
+
+            if (typeof credential.response.getTransports === "function") {
+                registrationResponse.response.transports =
+                    credential.response.getTransports();
+            }
+
+            showStatus(
+                "Verifying the new passkey with the server...",
+                "info"
+            );
+
+            // 5. The server must verify the attestation before saving it.
+            const verification = await postJson(
+                "/admin-passkey-registration-verify",
+                registrationResponse
+            );
+
+            if (verification.registered !== true) {
+                throw new Error("The server did not confirm registration.");
+            }
+
+            form.reset();
+
+            showStatus(
+                "Passkey registration completed successfully. " +
+                "Log in again. Passkey login must be implemented " +
+                "separately before this credential can be used to log in.",
+                "success"
+            );
+        }
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (button.disabled) {
+                return;
+            }
+
+            const secret = secretInput.value;
+
+            if (!secret.trim()) {
+                showStatus("Enter the one-time setup secret.", "error");
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                await registerPasskey(secret);
+            } catch (error) {
+                showStatus(
+                    error.name === "NotAllowedError"
+                        ? "Passkey registration was cancelled or not allowed. " +
+                          "If the server issued a challenge, restart enrollment " +
+                          "to obtain fresh registration options."
+                        : (error.message || "Passkey registration failed."),
+                    "error"
+                );
+            } finally {
+                secretInput.value = "";
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

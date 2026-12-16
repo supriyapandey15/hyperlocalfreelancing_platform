@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications | SkillSphere</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	background: #f5f6ff;
+	margin: 0;
+	padding: 24px;
+	color: #222;
+}
+
+main {
+	max-width: 850px;
+	margin: auto;
+}
+
+header, .notification {
+	background: white;
+	padding: 18px;
+	border-radius: 12px;
+	margin-bottom: 14px;
+	box-shadow: 0 3px 12px #2221;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+button, .link {
+	border: 0;
+	background: #5145cd;
+	color: white;
+	padding: 10px 14px;
+	border-radius: 7px;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.notification.unread {
+	border-left: 5px solid #5145cd;
+}
+
+.notification p {
+	line-height: 1.5;
+}
+
+.small {
+	color: #777;
+	font-size: 13px;
+}
+
+#message {
+	margin: 14px 0;
+}
+</style>
+</head>
+<body>
+	<main>
+		<header>
+			<div>
+				<h1>Notifications</h1>
+				<p id="count">Loading notifications...</p>
+			</div>
+			<div>
+				<button id="readAll">Mark all as read</button>
+				<a class="link" href="customer-dashboard.html">Dashboard</a>
+			</div>
+		</header>
+		<p id="message" role="status"></p>
+		<section id="notifications"></section>
+	</main>
+
+	<script>
+"use strict";
+
+const contextPath = "/" + window.location.pathname.split("/")[1];
+const api = contextPath + "/api/notifications";
+const list = document.getElementById("notifications");
+const count = document.getElementById("count");
+const message = document.getElementById("message");
+
+async function request(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (response.status === 401) {
+        window.location.href = contextPath + "/Project/SkillSphere/customer-login.html";
+        throw new Error("Please log in.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.message || "Request failed.");
+    }
+
+    return data;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function loadNotifications() {
+    try {
+        const [items, unread] = await Promise.all([
+            request(api),
+            request(api + "/unread-count")
+        ]);
+
+        count.textContent = unread.unreadCount + " unread notification(s)";
+        list.innerHTML = "";
+
+        if (!items.length) {
+            list.textContent = "You don't have any notifications yet.";
+            return;
+        }
+
+        items.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "notification" + (item.read ? "" : " unread");
+
+            card.innerHTML = `
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.message)}</p>
+                <p class="small">
+                    ${escapeHTML(item.createdAt || "")}
+                    ${item.bookingId ? " • Booking #" + escapeHTML(item.bookingId) : ""}
+                </p>
+                ${item.read ? "" : `<button type="button">Mark as read</button>`}
+            `;
+
+            const button = card.querySelector("button");
+            if (button) {
+                button.addEventListener("click", async () => {
+                    try {
+                        await request(api + "/" + encodeURIComponent(item.notificationId) + "/read", {
+                            method: "POST"
+                        });
+                        await loadNotifications();
+                    } catch (error) {
+                        message.textContent = error.message;
+                    }
+                });
+            }
+
+            list.appendChild(card);
+        });
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+document.getElementById("readAll").addEventListener("click", async () => {
+    try {
+        await request(api + "/read-all", { method: "POST" });
+        message.textContent = "All notifications marked as read.";
+        await loadNotifications();
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+
+loadNotifications();
+</script>
+</body>
+</html>

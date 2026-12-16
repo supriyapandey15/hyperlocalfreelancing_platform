@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSphere | Manage Users</title>
+
+<link
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Inter, Arial, sans-serif;
+	min-height: 100vh;
+	color: #f1f5f9;
+	background: radial-gradient(ellipse at 10% 10%, rgba(99, 102, 241, .2),
+		transparent 40%),
+		linear-gradient(135deg, #080d1b, #111b31 60%, #0b1120);
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.layout {
+	display: flex;
+	min-height: 100vh;
+}
+
+.sidebar {
+	width: 245px;
+	flex-shrink: 0;
+	padding: 26px 16px;
+	background: rgba(10, 16, 31, .93);
+	border-right: 1px solid rgba(148, 163, 184, .15);
+	display: flex;
+	flex-direction: column;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 8px 32px;
+}
+
+.brand-icon {
+	width: 42px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+	border-radius: 13px;
+	background: linear-gradient(135deg, #818cf8, #4f46e5);
+}
+
+.brand h2 {
+	font-size: 18px;
+}
+
+.brand p {
+	color: #a5b4fc;
+	font-size: 10px;
+	letter-spacing: 1.4px;
+	margin-top: 4px;
+}
+
+.menu-label {
+	color: #64748b;
+	font-size: 10px;
+	letter-spacing: 1.5px;
+	padding: 12px;
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 13px;
+	margin-bottom: 6px;
+	border-radius: 10px;
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+.nav i {
+	width: 18px;
+	text-align: center;
+}
+
+.nav:hover, .nav.active {
+	background: rgba(99, 102, 241, .18);
+	color: white;
+}
+
+.nav.active {
+	border: 1px solid rgba(129, 140, 248, .2);
+}
+
+.main {
+	flex: 1;
+	min-width: 0;
+	padding: 30px;
+}
+
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	padding-bottom: 24px;
+	border-bottom: 1px solid rgba(148, 163, 184, .15);
+}
+
+.breadcrumb {
+	color: #94a3b8;
+	font-size: 12px;
+	margin-bottom: 9px;
+}
+
+.breadcrumb span {
+	color: #a5b4fc;
+}
+
+h1 {
+	font-size: clamp(23px, 3vw, 30px);
+}
+
+.subtitle {
+	color: #94a3b8;
+	font-size: 12px;
+	margin-top: 8px;
+}
+
+button, input {
+	font: inherit;
+}
+
+.logout {
+	padding: 11px 14px;
+	color: white;
+	border: 1px solid rgba(148, 163, 184, .2);
+	border-radius: 9px;
+	background: rgba(255, 255, 255, .04);
+	cursor: pointer;
+}
+
+.summary {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin: 25px 0;
+	padding: 22px;
+	border: 1px solid rgba(129, 140, 248, .22);
+	border-radius: 15px;
+	background: linear-gradient(120deg, rgba(49, 46, 129, .4),
+		rgba(23, 33, 56, .7));
+}
+
+.summary-icon {
+	width: 50px;
+	height: 50px;
+	display: grid;
+	place-items: center;
+	border-radius: 13px;
+	background: rgba(129, 140, 248, .18);
+	color: #a5b4fc;
+	font-size: 21px;
+}
+
+.summary h2 {
+	font-size: 16px;
+	margin-bottom: 7px;
+}
+
+.summary p {
+	font-size: 12px;
+	color: #94a3b8;
+}
+
+.toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 17px;
+}
+
+.toolbar h2 {
+	font-size: 16px;
+}
+
+.toolbar p {
+	color: #94a3b8;
+	font-size: 11px;
+	margin-top: 6px;
+}
+
+.search {
+	width: min(100%, 330px);
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid rgba(148, 163, 184, .2);
+	background: rgba(15, 23, 42, .8);
+	color: white;
+	outline: none;
+}
+
+.search:focus {
+	border-color: #818cf8;
+}
+
+.search::placeholder {
+	color: #64748b;
+}
+
+.table-panel {
+	overflow: hidden;
+	border: 1px solid rgba(148, 163, 184, .15);
+	border-radius: 14px;
+	background: rgba(23, 33, 56, .8);
+}
+
+.table-scroll {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 760px;
+	text-align: left;
+}
+
+thead {
+	background: rgba(15, 23, 42, .7);
+}
+
+th {
+	padding: 16px;
+	color: #94a3b8;
+	font-size: 10px;
+	letter-spacing: .7px;
+	text-transform: uppercase;
+}
+
+td {
+	padding: 16px;
+	border-top: 1px solid rgba(148, 163, 184, .1);
+	font-size: 12px;
+	color: #dbe4f0;
+}
+
+tbody tr:hover {
+	background: rgba(99, 102, 241, .06);
+}
+
+.user-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 180px;
+}
+
+.user-avatar {
+	width: 36px;
+	height: 36px;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #818cf8, #0891b2);
+	color: white;
+	font-weight: 700;
+}
+
+.user-name {
+	font-weight: 600;
+}
+
+.user-id {
+	color: #64748b;
+	font-size: 10px;
+	margin-top: 5px;
+}
+
+.message {
+	padding: 28px;
+	text-align: center;
+	color: #94a3b8;
+	font-size: 12px;
+}
+
+.message i {
+	margin-right: 8px;
+}
+
+.table-footer {
+	padding: 15px 17px;
+	border-top: 1px solid rgba(148, 163, 184, .1);
+	color: #94a3b8;
+	font-size: 11px;
+}
+
+.footer {
+	text-align: center;
+	color: #64748b;
+	font-size: 10px;
+	padding: 25px 0;
+}
+
+@media ( max-width : 760px) {
+	.sidebar {
+		width: 72px;
+		padding: 20px 9px;
+	}
+	.brand {
+		padding: 0 5px 25px;
+	}
+	.brand>div:last-child, .menu-label, .nav span {
+		display: none;
+	}
+	.nav {
+		justify-content: center;
+		padding: 14px 6px;
+	}
+	.nav i {
+		width: auto;
+	}
+	.main {
+		padding: 20px 14px;
+	}
+}
+</style>
+</head>
+
+<body>
+	<div class="layout">
+
+		<aside class="sidebar">
+			<div class="brand">
+				<div class="brand-icon">
+					<i class="fa-solid fa-layer-group"></i>
+				</div>
+				<div>
+					<h2>SkillSphere</h2>
+					<p>ADMIN CONSOLE</p>
+				</div>
+			</div>
+
+			<div class="menu-label">MAIN MENU</div>
+
+			<a href="admin-dashboard.html" class="nav"> <i
+				class="fa-solid fa-house"></i><span>Dashboard</span>
+			</a> <a href="admin-users.html" class="nav active"> <i
+				class="fa-solid fa-users"></i><span>Manage Users</span>
+			</a> <a href="admin-jobs.html" class="nav"> <i
+				class="fa-solid fa-briefcase"></i><span>Manage Jobs</span>
+			</a> <a href="admin-applications.html" class="nav"> <i
+				class="fa-solid fa-file-lines"></i><span>Applications</span>
+			</a>
+		</aside>
+
+		<main class="main">
+
+			<header class="topbar">
+				<div>
+					<div class="breadcrumb">
+						SkillSphere / <span>Manage Users</span>
+					</div>
+					<h1>Manage Users</h1>
+					<p class="subtitle">View registered users on your platform.</p>
+				</div>
+
+				<button class="logout" id="logoutButton" type="button">
+					<i class="fa-solid fa-right-from-bracket"></i> Logout
+				</button>
+			</header>
+
+			<section class="summary">
+				<div class="summary-icon">
+					<i class="fa-solid fa-users"></i>
+				</div>
+				<div>
+					<h2>User Management</h2>
+					<p>Review customer and freelancer accounts registered with
+						SkillSphere.</p>
+				</div>
+			</section>
+
+			<section>
+				<div class="toolbar">
+					<div>
+						<h2>Registered Users</h2>
+						<p id="userCount">Loading user records...</p>
+					</div>
+
+					<input type="search" class="search" id="searchInput"
+						placeholder="Search name, email, phone or city..."
+						aria-label="Search users">
+				</div>
+
+				<div class="table-panel">
+					<div class="table-scroll">
+						<table>
+							<thead>
+								<tr>
+									<th>User</th>
+									<th>Email</th>
+									<th>Phone</th>
+									<th>City</th>
+									<th>Registered</th>
+								</tr>
+							</thead>
+
+							<tbody id="usersTable">
+								<tr>
+									<td colspan="5" class="message"><i
+										class="fa-solid fa-spinner fa-spin"></i> Loading users...</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="table-footer">SkillSphere · User Administration</div>
+				</div>
+			</section>
+
+			<footer class="footer"> © 2026 SkillSphere · Hyperlocal
+				Freelancing Platform </footer>
+		</main>
+	</div>
+
+	<script>
+		const parts = window.location.pathname.split("/");
+		const contextPath = parts.length > 1 ? "/" + parts[1] : "";
+
+		const tableBody = document.getElementById("usersTable");
+		const searchInput = document.getElementById("searchInput");
+		const userCount = document.getElementById("userCount");
+
+		let allUsers = [];
+
+		function showMessage(message) {
+			tableBody.replaceChildren();
+
+			const row = document.createElement("tr");
+			const cell = document.createElement("td");
+
+			cell.colSpan = 5;
+			cell.className = "message";
+			cell.textContent = message;
+
+			row.appendChild(cell);
+			tableBody.appendChild(row);
+		}
+
+		function addCell(row, value) {
+			const cell = document.createElement("td");
+			cell.textContent = value == null || value === "" ? "—"
+					: String(value);
+
+			row.appendChild(cell);
+			return cell;
+		}
+
+		function renderUsers(users) {
+			tableBody.replaceChildren();
+
+			userCount.textContent = users.length
+					+ (users.length === 1 ? " user found" : " users found");
+
+			if (users.length === 0) {
+				showMessage("No matching users found.");
+				return;
+			}
+
+			users
+					.forEach(function(user) {
+						const row = document.createElement("tr");
+
+						const userCell = document.createElement("td");
+						const userInfo = document.createElement("div");
+						userInfo.className = "user-cell";
+
+						const avatar = document.createElement("div");
+						avatar.className = "user-avatar";
+
+						const name = user.name || "Unknown User";
+						avatar.textContent = name.trim().charAt(0)
+								.toUpperCase()
+								|| "?";
+
+						const details = document.createElement("div");
+						const fullName = document.createElement("div");
+						fullName.className = "user-name";
+						fullName.textContent = name;
+
+						const id = document.createElement("div");
+						id.className = "user-id";
+						id.textContent = "ID: " + user.id;
+
+						details.append(fullName, id);
+						userInfo.append(avatar, details);
+						userCell.appendChild(userInfo);
+						row.appendChild(userCell);
+
+						addCell(row, user.email);
+						addCell(row, user.phone);
+						addCell(row, user.city);
+						addCell(row, user.createdAt);
+
+						tableBody.appendChild(row);
+					});
+		}
+
+		function filterUsers() {
+			const query = searchInput.value.trim().toLowerCase();
+
+			const filtered = allUsers
+					.filter(function(user) {
+						return [ user.name, user.email, user.phone, user.city,
+								user.id ].some(function(value) {
+							return String(value == null ? "" : value)
+									.toLowerCase().includes(query);
+						});
+					});
+
+			renderUsers(filtered);
+		}
+
+		async
+		function loadUsers() {
+			try {
+				const response = await
+				fetch(contextPath + "/admin-users", {
+					credentials : "same-origin",
+					cache : "no-store"
+				});
+
+				if (response.status === 401 || response.status === 403) {
+					window.location.replace(contextPath + "/admin-login.html");
+					return;
+				}
+
+				if (!response.ok) {
+					throw new Error("Server returned HTTP " + response.status);
+				}
+
+				const data = await
+				response.json();
+
+				if (!Array.isArray(data)) {
+					throw new Error("Unexpected response from server.");
+				}
+
+				allUsers = data;
+				filterUsers();
+
+			} catch (error) {
+				console.error("Unable to load users:", error);
+				userCount.textContent = "Unable to load user records.";
+				showMessage("Could not load users. Check Tomcat and the database.");
+			}
+		}
+
+		async
+		function logout() {
+			try {
+				await
+				fetch(contextPath + "/admin-logout", {
+					method : "POST",
+					credentials : "same-origin"
+				});
+			} catch (error) {
+				console.error("Logout request failed:", error);
+			}
+
+			window.location.replace(contextPath + "/admin-login.html");
+		}
+
+		document.getElementById("logoutButton").addEventListener("click",
+				logout);
+
+		searchInput.addEventListener("input", filterUsers);
+
+		loadUsers();
+	</script>
+
+</body>
+</html>

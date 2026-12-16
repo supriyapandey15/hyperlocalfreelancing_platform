@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Services | SkillSphere</title>
+
+<style>
+:root {
+	--primary: #6c4cf1;
+	--primary-dark: #5436d7;
+	--bg: #f6f7fb;
+	--text: #20243a;
+	--muted: #737891;
+	--border: #e5e7f0;
+	--danger: #dc3545;
+	--success: #16865b;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "Segoe UI", Arial, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+}
+
+header {
+	background: white;
+	border-bottom: 1px solid var(--border);
+	padding: 17px 6%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+}
+
+.brand {
+	color: var(--primary);
+	font-size: 24px;
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.back-link {
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 14px;
+}
+
+main {
+	width: min(1100px, 92%);
+	margin: 35px auto;
+}
+
+.heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+	flex-wrap: wrap;
+	margin-bottom: 25px;
+}
+
+h1 {
+	font-size: 30px;
+	margin-bottom: 7px;
+}
+
+.subtitle {
+	color: var(--muted);
+	line-height: 1.5;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 25px;
+}
+
+.stat, .panel, .service-card {
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: 15px;
+	box-shadow: 0 5px 18px rgba(28, 35, 70, .035);
+}
+
+.stat {
+	padding: 20px;
+}
+
+.stat-label {
+	font-size: 13px;
+	color: var(--muted);
+	margin-bottom: 9px;
+}
+
+.stat-number {
+	font-size: 27px;
+	font-weight: 750;
+}
+
+.panel {
+	padding: 24px;
+	margin-bottom: 25px;
+}
+
+.panel h2 {
+	font-size: 20px;
+	margin-bottom: 20px;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 17px;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.field.full {
+	grid-column: 1/-1;
+}
+
+label {
+	font-size: 13px;
+	font-weight: 650;
+}
+
+input, select, textarea {
+	width: 100%;
+	padding: 12px 13px;
+	border: 1px solid #dfe2ed;
+	border-radius: 9px;
+	background: white;
+	color: var(--text);
+	font: inherit;
+	font-size: 14px;
+	outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(108, 76, 241, .1);
+}
+
+textarea {
+	min-height: 105px;
+	resize: vertical;
+}
+
+.actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-top: 20px;
+}
+
+button {
+	padding: 11px 16px;
+	border: 0;
+	border-radius: 9px;
+	cursor: pointer;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	transition: .15s;
+}
+
+button:disabled {
+	opacity: .6;
+	cursor: wait;
+}
+
+.primary {
+	color: white;
+	background: var(--primary);
+}
+
+.primary:hover {
+	background: var(--primary-dark);
+}
+
+.secondary {
+	background: #f0edff;
+	color: var(--primary-dark);
+}
+
+.danger {
+	background: #fff0f1;
+	color: var(--danger);
+}
+
+.small {
+	padding: 8px 11px;
+}
+
+.list-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 15px;
+	margin-bottom: 18px;
+}
+
+.list-heading h2 {
+	margin: 0;
+}
+
+.search {
+	width: min(270px, 100%);
+}
+
+.service-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 17px;
+}
+
+.service-card {
+	padding: 21px;
+	min-width: 0;
+}
+
+.card-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.category {
+	display: inline-block;
+	padding: 6px 9px;
+	border-radius: 7px;
+	background: #f0edff;
+	color: var(--primary-dark);
+	font-size: 11px;
+	font-weight: 750;
+	margin-bottom: 12px;
+}
+
+.status {
+	font-size: 11px;
+	font-weight: 750;
+	color: var(--success);
+	background: #e9f8f0;
+	padding: 6px 9px;
+	border-radius: 20px;
+}
+
+.service-card h3 {
+	font-size: 19px;
+	overflow-wrap: anywhere;
+}
+
+.description {
+	color: var(--muted);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 12px 0 17px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.price {
+	font-size: 22px;
+	font-weight: 800;
+	margin-bottom: 17px;
+}
+
+.price small {
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.card-actions {
+	display: flex;
+	gap: 8px;
+	border-top: 1px solid var(--border);
+	padding-top: 15px;
+}
+
+.message {
+	padding: 12px 14px;
+	border-radius: 9px;
+	font-size: 13px;
+	line-height: 1.5;
+	margin-bottom: 17px;
+	display: none;
+	overflow-wrap: anywhere;
+}
+
+.message.error {
+	display: block;
+	color: #a3202c;
+	background: #fff0f1;
+}
+
+.message.success {
+	display: block;
+	color: #126c48;
+	background: #e9f8f0;
+}
+
+.empty {
+	grid-column: 1/-1;
+	text-align: center;
+	padding: 45px 15px;
+	border: 1px dashed #d6d9e7;
+	border-radius: 13px;
+	color: var(--muted);
+	line-height: 1.8;
+}
+
+.empty strong {
+	display: block;
+	color: var(--text);
+	font-size: 17px;
+	margin-bottom: 5px;
+}
+
+footer {
+	text-align: center;
+	padding: 25px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+@media ( max-width : 700px) {
+	.stats, .service-grid, .form-grid {
+		grid-template-columns: 1fr;
+	}
+	.field.full {
+		grid-column: auto;
+	}
+	h1 {
+		font-size: 25px;
+	}
+	.panel {
+		padding: 18px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<header>
+		<a class="brand" href="freelancer-dashboard.html">SkillSphere</a> <a
+			class="back-link" href="freelancer-dashboard.html"> ← Back to
+			Dashboard </a>
+	</header>
+
+	<main>
+		<section class="heading">
+			<div>
+				<h1>Manage Services</h1>
+				<p class="subtitle">Publish your skills, manage your offerings,
+					and set your prices.</p>
+			</div>
+			<button class="primary" onclick="startNewService()">+ Add
+				Service</button>
+		</section>
+
+		<div id="message" class="message" role="status" aria-live="polite"></div>
+
+		<section class="stats">
+			<div class="stat">
+				<div class="stat-label">Total Services</div>
+				<div class="stat-number" id="totalCount">—</div>
+			</div>
+			<div class="stat">
+				<div class="stat-label">Active Services</div>
+				<div class="stat-number" id="activeCount">—</div>
+			</div>
+			<div class="stat">
+				<div class="stat-label">Categories</div>
+				<div class="stat-number" id="categoryCount">—</div>
+			</div>
+		</section>
+
+		<section class="panel" id="formPanel">
+			<h2 id="formTitle">Add a New Service</h2>
+
+			<form id="serviceForm">
+				<input type="hidden" id="serviceId">
+
+				<div class="form-grid">
+					<div class="field">
+						<label for="title">Service Title *</label> <input id="title"
+							maxlength="150" placeholder="e.g. Website Development" required>
+					</div>
+
+					<div class="field">
+						<label for="category">Category *</label> <select id="category"
+							required>
+							<option value="">Select category</option>
+							<option>Web Development</option>
+							<option>Software Development</option>
+							<option>Graphic Design</option>
+							<option>UI/UX Design</option>
+							<option>Digital Marketing</option>
+							<option>Content Writing</option>
+							<option>Data Entry</option>
+							<option>Tutoring</option>
+							<option>Home Services</option>
+							<option>Other</option>
+						</select>
+					</div>
+
+					<div class="field">
+						<label for="price">Price (₹) *</label> <input id="price"
+							type="number" min="0.01" max="99999999.99" step="0.01"
+							placeholder="e.g. 2500" required>
+					</div>
+
+					<div class="field">
+						<label for="statusDisplay">Listing status</label> <input
+							id="statusDisplay" value="Active" readonly>
+					</div>
+
+					<div class="field full">
+						<label for="description">Description *</label>
+						<textarea id="description" maxlength="10000"
+							placeholder="Describe what you offer, your deliverables, and what customers can expect..."
+							required></textarea>
+					</div>
+				</div>
+
+				<div class="actions">
+					<button class="primary" id="saveButton" type="submit">
+						Save Service</button>
+					<button class="secondary" type="button" id="cancelButton"
+						onclick="resetForm()" hidden>Cancel Edit</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="panel">
+			<div class="list-heading">
+				<h2>My Services</h2>
+				<input class="search" id="search"
+					placeholder="Search my services..." aria-label="Search services">
+			</div>
+
+			<div id="serviceGrid" class="service-grid">
+				<div class="empty">
+					<strong>Loading your services...</strong> Please wait.
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>SkillSphere · Your skills, your opportunities.</footer>
+
+	<script>
+"use strict";
+
+// This page is expected to be deployed at the web app's root.
+// Example: http://localhost:8080/hyperlocalfreelancing/manage-services.html
+const API_URL = new URL("api/services", document.baseURI).toString();
+
+let services = [];
+let busy = false;
+
+const form = document.getElementById("serviceForm");
+const grid = document.getElementById("serviceGrid");
+const message = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
+
+function showMessage(text, type = "success") {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+}
+
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            ...(options.body ? {
+                "Content-Type": "application/json"
+            } : {}),
+            "Accept": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    const responseText = await response.text();
+    const contentType = response.headers.get("content-type") || "";
+
+    console.log("API URL:", url);
+    console.log("HTTP Status:", response.status);
+    console.log("Content-Type:", contentType);
+    console.log("Raw API Response:", responseText);
+
+    let data;
+
+    try {
+        data = JSON.parse(responseText);
+    } catch (error) {
+        console.error("JSON parsing failed:", error);
+        throw new Error(
+            "Invalid JSON from backend. Check the browser console for Raw API Response."
+        );
+    }
+
+    if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+            throw new Error(
+                data.error || "Please log in using a freelancer account."
+            );
+        }
+
+        throw new Error(
+            data.error || data.message || "Request failed (" + response.status + ")."
+        );
+    }
+
+    return data;
+}
+
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function formatPrice(value) {
+    const amount = Number(value);
+    if (!Number.isFinite(amount)) return "₹—";
+
+    return amount.toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function updateStats() {
+    document.getElementById("totalCount").textContent = services.length;
+    document.getElementById("activeCount").textContent =
+        services.filter(service =>
+            String(service.status).toUpperCase() === "ACTIVE"
+        ).length;
+
+    document.getElementById("categoryCount").textContent =
+        new Set(services.map(service => service.category)).size;
+}
+
+function renderServices() {
+    const query = document.getElementById("search").value
+        .trim().toLowerCase();
+
+    const filtered = services.filter(service =>
+        [service.title, service.category, service.description]
+            .some(value => String(value || "").toLowerCase().includes(query))
+    );
+
+    updateStats();
+
+    if (filtered.length === 0) {
+        grid.innerHTML = services.length === 0
+            ? `<div class="empty">
+                 <strong>No services yet</strong>
+                 Add your first service using the form above.
+               </div>`
+            : `<div class="empty">
+                 <strong>No matching services</strong>
+                 Try another search term.
+               </div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(service => {
+        const id = Number(service.serviceId);
+        const active = String(service.status).toUpperCase() === "ACTIVE";
+
+        return `
+        <article class="service-card">
+            <div class="card-top">
+                <div>
+                    <span class="category">${escapeHTML(service.category)}</span>
+                    <h3>${escapeHTML(service.title)}</h3>
+                </div>
+                <span class="status"
+                      style="${active ? "" : "color:#a3202c;background:#fff0f1"}">
+                    ${escapeHTML(service.status || "UNKNOWN")}
+                </span>
+            </div>
+
+            <p class="description">${escapeHTML(service.description)}</p>
+
+            <div class="price">
+                ${escapeHTML(formatPrice(service.price))}
+                <small> / service</small>
+            </div>
+
+            <div class="card-actions">
+                <button class="secondary small"
+                        data-action="edit" data-id="${id}">
+                    Edit
+                </button>
+                <button class="danger small"
+                        data-action="delete" data-id="${id}">
+                    Delete
+                </button>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+async function loadServices() {
+    grid.innerHTML = `<div class="empty">
+        <strong>Loading your services...</strong>
+        Please wait.
+    </div>`;
+
+    try {
+        const data = await apiRequest(API_URL, { method: "GET" });
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected response from the services API.");
+        }
+
+        services = data;
+        renderServices();
+    } catch (error) {
+        grid.innerHTML = `<div class="empty">
+            <strong>Could not load services</strong>
+            ${escapeHTML(error.message)}
+            <br><br>
+            Check that you're logged in as a freelancer and that the
+            backend API is running.
+        </div>`;
+        updateStats();
+    }
+}
+
+function startNewService() {
+    resetForm();
+    document.getElementById("title").focus();
+    document.getElementById("formPanel").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function resetForm() {
+    form.reset();
+    document.getElementById("serviceId").value = "";
+    document.getElementById("statusDisplay").value = "Active";
+    document.getElementById("formTitle").textContent = "Add a New Service";
+    saveButton.textContent = "Save Service";
+    document.getElementById("cancelButton").hidden = true;
+    clearMessage();
+}
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy) return;
+
+    clearMessage();
+
+    const id = document.getElementById("serviceId").value;
+    const price = Number(document.getElementById("price").value);
+
+    const payload = {
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value.trim(),
+        price: price
+    };
+
+    if (!payload.title || !payload.category || !payload.description) {
+        showMessage("Please complete all required fields.", "error");
+        return;
+    }
+
+    if (!Number.isFinite(price) || price <= 0 || price > 99999999.99) {
+        showMessage("Enter a valid price greater than zero.", "error");
+        return;
+    }
+
+    if (Math.round(price * 100) !== price * 100) {
+        showMessage("Price can have at most two decimal places.", "error");
+        return;
+    }
+
+    busy = true;
+    saveButton.disabled = true;
+    saveButton.textContent = id ? "Updating..." : "Saving...";
+
+    try {
+        const url = id
+            ? API_URL + "/" + encodeURIComponent(id)
+            : API_URL;
+
+        await apiRequest(url, {
+            method: id ? "PUT" : "POST",
+            body: JSON.stringify(payload)
+        });
+
+        resetForm();
+        showMessage(id
+            ? "Service updated successfully."
+            : "Service added successfully.");
+
+        await loadServices();
+    } catch (error) {
+        showMessage(error.message, "error");
+    } finally {
+        busy = false;
+        saveButton.disabled = false;
+
+        if (document.getElementById("serviceId").value) {
+            saveButton.textContent = "Update Service";
+        } else {
+            saveButton.textContent = "Save Service";
+        }
+    }
+});
+
+grid.addEventListener("click", async event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button || busy) return;
+
+    const id = Number(button.dataset.id);
+    const service = services.find(item =>
+        Number(item.serviceId) === id
+    );
+
+    if (!service) return;
+
+    clearMessage();
+
+    if (button.dataset.action === "edit") {
+        document.getElementById("serviceId").value = service.serviceId;
+        document.getElementById("title").value = service.title || "";
+        document.getElementById("category").value = service.category || "";
+        document.getElementById("description").value =
+            service.description || "";
+        document.getElementById("price").value = service.price ?? "";
+        document.getElementById("statusDisplay").value =
+            service.status || "Active";
+
+        document.getElementById("formTitle").textContent = "Edit Service";
+        saveButton.textContent = "Update Service";
+        document.getElementById("cancelButton").hidden = false;
+
+        document.getElementById("formPanel").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+        return;
+    }
+
+    if (button.dataset.action === "delete") {
+        if (!confirm("Delete the service \"" + service.title + "\"?")) {
+            return;
+        }
+
+        busy = true;
+        button.disabled = true;
+
+        try {
+            await apiRequest(API_URL + "/" + encodeURIComponent(id), {
+                method: "DELETE"
+            });
+
+            if (String(document.getElementById("serviceId").value) === String(id)) {
+                resetForm();
+            }
+
+            showMessage("Service deleted successfully.");
+            await loadServices();
+        } catch (error) {
+            showMessage(error.message, "error");
+        } finally {
+            busy = false;
+        }
+    }
+});
+
+document.getElementById("search").addEventListener("input", renderServices);
+
+loadServices();
+</script>
+
+</body>
+</html>

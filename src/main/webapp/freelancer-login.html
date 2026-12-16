@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Login | SkillSphere</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, sans-serif;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	color: #172554;
+	background: linear-gradient(135deg, #eff6ff, #eef2ff);
+}
+
+header {
+	padding: 18px 7%;
+	background: white;
+	border-bottom: 1px solid #e2e8f0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+}
+
+.logo-icon {
+	width: 43px;
+	height: 43px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #38bdf8, #2563eb);
+	color: white;
+	display: grid;
+	place-items: center;
+	font-size: 24px;
+	font-weight: bold;
+}
+
+.logo h1 {
+	color: #17469b;
+	font-size: 23px;
+}
+
+.logo p {
+	color: #64748b;
+	font-size: 11px;
+}
+
+header a.home {
+	color: #2563eb;
+	text-decoration: none;
+	font-size: 14px;
+}
+
+main {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 35px 18px;
+}
+
+.login-card {
+	width: 100%;
+	max-width: 440px;
+	background: white;
+	padding: 36px;
+	border-radius: 17px;
+	box-shadow: 0 12px 40px rgba(37, 99, 235, 0.10);
+}
+
+.icon {
+	width: 65px;
+	height: 65px;
+	margin: 0 auto 17px;
+	border-radius: 18px;
+	background: #dbeafe;
+	display: grid;
+	place-items: center;
+	font-size: 32px;
+}
+
+h2 {
+	text-align: center;
+	font-size: 27px;
+	margin-bottom: 8px;
+}
+
+.subtitle {
+	text-align: center;
+	color: #64748b;
+	font-size: 14px;
+	margin-bottom: 27px;
+	line-height: 1.6;
+}
+
+.field {
+	margin-bottom: 19px;
+}
+
+label {
+	display: block;
+	margin-bottom: 7px;
+	font-weight: bold;
+	font-size: 14px;
+}
+
+input:not([type="checkbox"]) {
+	width: 100%;
+	padding: 13px;
+	border: 1px solid #cbd5e1;
+	border-radius: 9px;
+	outline: none;
+	font-size: 14px;
+}
+
+input:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.password-wrap {
+	position: relative;
+}
+
+.password-wrap input {
+	padding-right: 65px;
+}
+
+.toggle-password {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	color: #2563eb;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.options {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 3px 0 20px;
+	font-size: 13px;
+}
+
+.remember {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	color: #475569;
+}
+
+.remember input {
+	width: auto;
+}
+
+.options a, .register a, .other-login {
+	color: #2563eb;
+	text-decoration: none;
+}
+
+.login-btn {
+	width: 100%;
+	padding: 14px;
+	border: none;
+	border-radius: 9px;
+	background: #2563eb;
+	color: white;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.login-btn:hover {
+	background: #1d4ed8;
+}
+
+.login-btn:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+#formMessage {
+	display: none;
+	font-size: 13px;
+	margin: 0 0 14px;
+	padding: 10px;
+	text-align: center;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	border-radius: 7px;
+}
+
+#formMessage.error {
+	display: block;
+	color: #b42318;
+	background: #fff0f0;
+}
+
+#formMessage.success {
+	display: block;
+	color: #187443;
+	background: #eaf8ef;
+}
+
+.register {
+	text-align: center;
+	font-size: 13px;
+	margin-top: 22px;
+	color: #64748b;
+	line-height: 1.8;
+}
+
+.divider {
+	border-top: 1px solid #e2e8f0;
+	margin: 24px 0;
+}
+
+.other-login {
+	display: block;
+	text-align: center;
+	padding: 11px;
+	border: 1px solid #cbd5e1;
+	border-radius: 9px;
+	color: #334155;
+	font-size: 13px;
+}
+
+.other-login:hover {
+	background: #f8fafc;
+}
+
+footer {
+	text-align: center;
+	padding: 17px;
+	color: #64748b;
+	background: white;
+	font-size: 12px;
+}
+
+@media ( max-width : 480px) {
+	.login-card {
+		padding: 27px 21px;
+	}
+	header {
+		padding: 15px 5%;
+	}
+}
+</style>
+</head>
+
+<body>
+	<header>
+		<a href="index.html" class="logo">
+			<div class="logo-icon">S</div>
+			<div>
+				<h1>SkillSphere</h1>
+				<p>Local Skills. Real Opportunities.</p>
+			</div>
+		</a> <a href="index.html" class="home">← Home</a>
+	</header>
+
+	<main>
+		<section class="login-card">
+			<div class="icon">💼</div>
+
+			<h2>Freelancer Login</h2>
+
+			<p class="subtitle">Welcome back! Sign in to manage your work and
+				connect with local customers.</p>
+
+			<form id="loginForm">
+				<div class="field">
+					<label for="email">Email Address</label> <input type="email"
+						id="email" name="email" placeholder="you@example.com"
+						autocomplete="username" required>
+				</div>
+
+				<div class="field">
+					<label for="password">Password</label>
+
+					<div class="password-wrap">
+						<input type="password" id="password" name="password"
+							placeholder="Enter your password" autocomplete="current-password"
+							required>
+
+						<button type="button" class="toggle-password" id="togglePassword">
+							Show</button>
+					</div>
+				</div>
+
+				<div class="options">
+					<label class="remember"> <input type="checkbox"
+						id="rememberMe"> Remember email
+					</label> <a href="forgot-password.html" id="forgotPassword">Forgot
+						password?</a>
+				</div>
+
+				<p id="formMessage" role="status" aria-live="polite"></p>
+
+				<button type="submit" class="login-btn" id="loginButton">
+					Sign In</button>
+			</form>
+
+			<p class="register">
+				New to SkillSphere? <a href="signup.html">Create an account</a>
+			</p>
+
+			<div class="divider"></div>
+
+			<a href="customer-login.html" class="other-login"> Sign in as a
+				Customer </a>
+		</section>
+	</main>
+
+	<footer>
+		© <span id="year"></span> SkillSphere. All rights reserved.
+	</footer>
+
+	<script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        const contextPath = window.location.pathname.substring(
+            0,
+            window.location.pathname.lastIndexOf("/")
+        );
+
+        const form = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const rememberMe = document.getElementById("rememberMe");
+        const message = document.getElementById("formMessage");
+        const button = document.getElementById("loginButton");
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = type;
+        }
+
+        try {
+            const savedEmail = localStorage.getItem("rememberedEmail");
+
+            if (savedEmail) {
+                emailInput.value = savedEmail;
+                rememberMe.checked = true;
+            }
+        } catch (error) {
+            console.warn("Local storage is unavailable.");
+        }
+
+        document.getElementById("togglePassword")
+            .addEventListener("click", function () {
+                const isHidden = passwordInput.type === "password";
+
+                passwordInput.type = isHidden ? "text" : "password";
+                this.textContent = isHidden ? "Hide" : "Show";
+            });
+
+
+        document.getElementById("forgotPassword")
+            .addEventListener("click", function (event) {
+                event.preventDefault();
+
+                window.location.href = contextPath + "/forgot-password.html";
+            });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            message.textContent = "";
+            message.className = "";
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                showMessage(
+                    "Please enter your email and password.",
+                    "error"
+                );
+                return;
+            }
+
+            try {
+                if (rememberMe.checked) {
+                    localStorage.setItem("rememberedEmail", email);
+                } else {
+                    localStorage.removeItem("rememberedEmail");
+                }
+            } catch (error) {
+                console.warn("Unable to save remembered email.");
+            }
+
+            button.disabled = true;
+            button.textContent = "Signing in...";
+
+            try {
+                const data = new URLSearchParams();
+                data.append("email", email);
+                data.append("password", password);
+                data.append("role", "FREELANCER");
+
+                const response = await fetch(contextPath + "/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded;charset=UTF-8"
+                    },
+                    body: data.toString(),
+                    credentials: "same-origin"
+                });
+
+                const result = (await response.text()).trim();
+
+                if (response.ok &&
+                    result === "FREELANCER_LOGIN_SUCCESS") {
+
+                    showMessage(
+                        "Login successful! Redirecting...",
+                        "success"
+                    );
+
+                    window.location.assign(
+                        contextPath + "/freelancer-dashboard.html"
+                    );
+                    return;
+                }
+
+                if (result === "INVALID_CREDENTIALS") {
+                    showMessage(
+                        "Incorrect email or password.",
+                        "error"
+                    );
+                } else if (result === "ROLE_MISMATCH") {
+                    showMessage(
+                        "This account is not registered as a freelancer.",
+                        "error"
+                    );
+                } else if (result === "MISSING_FIELDS") {
+                    showMessage(
+                        "Please enter your email and password.",
+                        "error"
+                    );
+                } else {
+                    console.error(
+                        "Login response:",
+                        response.status,
+                        result
+                    );
+
+                    showMessage(
+                        "Unable to sign in. Please try again.",
+                        "error"
+                    );
+                }
+
+            } catch (error) {
+                console.error("Login error:", error);
+
+                showMessage(
+                    "Unable to connect to the server. Please try again.",
+                    "error"
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = "Sign In";
+            }
+        });
+    </script>
+</body>
+</html>

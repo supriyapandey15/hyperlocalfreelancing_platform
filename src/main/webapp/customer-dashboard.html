@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Dashboard | SkillSphere</title>
+
+<style>
+:root {
+	--primary: #5b4bdb;
+	--primary-dark: #4636c6;
+	--soft: #f0eeff;
+	--ink: #20223a;
+	--muted: #777b91;
+	--line: #e8e9f2;
+	--bg: #f6f7fc;
+	--success: #137b53;
+	--danger: #c7374b;
+	--shadow: 0 12px 35px rgba(36, 37, 76, .06);
+	--radius: 18px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Arial, sans-serif;
+	color: var(--ink);
+	background: var(--bg);
+	line-height: 1.5;
+}
+
+button, input, textarea {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: .6;
+	cursor: not-allowed;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	padding: 14px clamp(16px, 4vw, 55px);
+	background: white;
+	border-bottom: 1px solid var(--line);
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 22px;
+	font-weight: 800;
+}
+
+.brand-mark {
+	width: 38px;
+	height: 38px;
+	display: grid;
+	place-items: center;
+	border-radius: 12px;
+	color: white;
+	background: linear-gradient(135deg, #7567f2, #4a39c9);
+}
+
+.brand-name {
+	color: var(--primary);
+}
+
+.top-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.user-chip {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.avatar {
+	display: grid;
+	place-items: center;
+	width: 35px;
+	height: 35px;
+	border-radius: 50%;
+	background: var(--soft);
+	color: var(--primary);
+	font-weight: 800;
+}
+
+.btn {
+	border: 1px solid transparent;
+	border-radius: 10px;
+	padding: 10px 14px;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 7px;
+	font-weight: 700;
+	font-size: 13px;
+	transition: .18s ease;
+}
+
+.btn-primary {
+	background: var(--primary);
+	color: white;
+}
+
+.btn-primary:hover {
+	background: var(--primary-dark);
+}
+
+.btn-outline {
+	background: white;
+	color: var(--ink);
+	border-color: var(--line);
+}
+
+.btn-danger {
+	background: #fff0f1;
+	color: var(--danger);
+	border-color: #ffd7dc;
+}
+
+.btn-small {
+	padding: 7px 10px;
+	font-size: 12px;
+}
+
+.hidden {
+	display: none !important;
+}
+
+.notification-wrap {
+	position: relative;
+}
+
+.badge-count {
+	display: inline-grid;
+	place-items: center;
+	min-width: 19px;
+	height: 19px;
+	padding: 0 5px;
+	border-radius: 20px;
+	background: #d92d45;
+	color: white;
+	font-size: 11px;
+}
+
+.notification-popover {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 8px);
+	width: min(360px, calc(100vw - 24px));
+	max-height: 410px;
+	overflow-y: auto;
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	z-index: 50;
+}
+
+.popover-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px;
+	border-bottom: 1px solid var(--line);
+}
+
+.notification-item {
+	padding: 13px;
+	border-bottom: 1px solid var(--line);
+}
+
+.notification-item.unread {
+	background: var(--soft);
+}
+
+.notification-item p {
+	margin: 5px 0;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.notification-item small {
+	color: var(--muted);
+}
+
+main {
+	width: min(1180px, calc(100% - 32px));
+	margin: 28px auto 50px;
+}
+
+.welcome {
+	padding: clamp(24px, 4vw, 38px);
+	border-radius: 23px;
+	color: white;
+	background: linear-gradient(115deg, #4f40ce, #7567ee, #8e83fa);
+	box-shadow: 0 16px 36px #5b4bdb2e;
+}
+
+.eyebrow {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	font-weight: 800;
+}
+
+.welcome h1 {
+	margin: 8px 0;
+	font-size: clamp(27px, 4vw, 38px);
+	line-height: 1.2;
+}
+
+.welcome p {
+	margin: 0;
+	color: #ffffffdf;
+}
+
+.welcome .btn {
+	margin-top: 20px;
+	background: white;
+	color: var(--primary);
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 15px;
+	margin: 22px 0 30px;
+}
+
+.stat {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 20px;
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+.stat-icon {
+	width: 46px;
+	height: 46px;
+	display: grid;
+	place-items: center;
+	border-radius: 14px;
+	background: var(--soft);
+	color: var(--primary);
+	font-size: 21px;
+}
+
+.stat strong {
+	display: block;
+	font-size: 25px;
+}
+
+.stat small {
+	color: var(--muted);
+}
+
+.section {
+	margin-top: 30px;
+}
+
+.section-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+h2 {
+	margin: 0;
+	font-size: 22px;
+}
+
+.section-subtitle {
+	color: var(--muted);
+	margin: 4px 0 0;
+	font-size: 13px;
+}
+
+.search-row {
+	display: flex;
+	gap: 8px;
+	width: min(440px, 100%);
+}
+
+.field, .search-input, textarea {
+	width: 100%;
+	border: 1px solid #dedfeb;
+	background: white;
+	color: var(--ink);
+	border-radius: 10px;
+	padding: 11px 13px;
+	outline: none;
+}
+
+.field:focus, .search-input:focus, textarea:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px #5b4bdb1c;
+}
+
+.service-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.service-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 20px;
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+.service-top, .service-bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+}
+
+.service-icon {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	border-radius: 12px;
+	background: var(--soft);
+	font-size: 21px;
+}
+
+.category {
+	padding: 5px 9px;
+	border-radius: 999px;
+	background: var(--soft);
+	color: var(--primary);
+	font-size: 11px;
+	font-weight: 800;
+}
+
+.service-card h3 {
+	margin: 16px 0 6px;
+	font-size: 17px;
+}
+
+.service-description {
+	color: var(--muted);
+	font-size: 13px;
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+
+.service-meta {
+	color: var(--muted);
+	font-size: 12px;
+	margin: 6px 0 15px;
+}
+
+.service-bottom {
+	padding-top: 13px;
+	border-top: 1px solid var(--line);
+}
+
+.price {
+	font-size: 16px;
+	font-weight: 800;
+}
+
+.panel {
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+}
+
+.panel-header {
+	padding: 15px 18px;
+	border-bottom: 1px solid var(--line);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+}
+
+.panel-body {
+	padding: 18px;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+
+.booking-form {
+	display: grid;
+	gap: 14px;
+}
+
+.form-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+textarea {
+	resize: vertical;
+	min-height: 80px;
+}
+
+.selected-service {
+	padding: 12px;
+	border-radius: 10px;
+	background: #f8f7ff;
+	color: var(--primary);
+	font-size: 13px;
+}
+
+.message {
+	display: none;
+	margin: 12px 0;
+	padding: 11px 13px;
+	border-radius: 9px;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.message.show {
+	display: block;
+}
+
+.message.success {
+	background: #e9f8f0;
+	color: var(--success);
+}
+
+.message.error {
+	background: #fff0f1;
+	color: var(--danger);
+}
+
+.message.info {
+	background: #f0eeff;
+	color: var(--primary);
+}
+
+.booking-list {
+	display: grid;
+	gap: 12px;
+}
+
+.booking-item {
+	padding: 15px;
+	border: 1px solid var(--line);
+	border-radius: 13px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: center;
+}
+
+.booking-title {
+	margin: 0 0 5px;
+	font-weight: 800;
+	font-size: 15px;
+}
+
+.booking-detail {
+	margin: 3px 0;
+	color: var(--muted);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.booking-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: end;
+	gap: 8px;
+}
+
+.status {
+	display: inline-flex;
+	padding: 5px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: capitalize;
+}
+
+.status-pending {
+	background: #fff6dd;
+	color: #946200;
+}
+
+.status-confirmed, .status-accepted, .status-completed {
+	background: #e9f8f0;
+	color: var(--success);
+}
+
+.status-cancelled, .status-rejected {
+	background: #fff0f1;
+	color: var(--danger);
+}
+
+.status-default {
+	background: #eff0f6;
+	color: #656981;
+}
+
+.empty, .loading {
+	padding: 25px 14px;
+	text-align: center;
+	color: var(--muted);
+}
+
+.empty {
+	border: 1px dashed #dcddeb;
+	border-radius: 12px;
+	background: #fcfcff;
+}
+
+.empty strong {
+	display: block;
+	color: var(--ink);
+	margin-bottom: 5px;
+}
+
+.communication-grid {
+	display: grid;
+	grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+	gap: 16px;
+}
+
+.conversation-button {
+	width: 100%;
+	display: block;
+	text-align: left;
+	padding: 12px;
+	margin-bottom: 8px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: white;
+}
+
+.conversation-button.active {
+	border-color: var(--primary);
+	background: var(--soft);
+}
+
+.conversation-button small {
+	display: block;
+	color: var(--muted);
+}
+
+.chat-messages {
+	height: 300px;
+	overflow-y: auto;
+	padding: 14px;
+	background: #fafaff;
+}
+
+.chat-bubble {
+	width: fit-content;
+	max-width: 85%;
+	padding: 10px 12px;
+	margin: 8px 0;
+	border-radius: 12px;
+	border: 1px solid var(--line);
+	background: white;
+	overflow-wrap: anywhere;
+}
+
+.chat-bubble.mine {
+	margin-left: auto;
+	background: var(--soft);
+}
+
+.chat-bubble small {
+	display: block;
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 10px;
+}
+
+.chat-form {
+	display: flex;
+	gap: 8px;
+	padding: 12px;
+}
+
+.chat-form textarea {
+	min-height: 45px;
+	max-height: 120px;
+}
+
+.footer {
+	text-align: center;
+	padding: 30px 10px 0;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+@media ( max-width :900px) {
+	.service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media ( max-width :620px) {
+	.topbar {
+		align-items: flex-start;
+	}
+	.top-actions {
+		gap: 6px;
+	}
+	.user-chip {
+		font-size: 12px;
+	}
+	.stats, .service-grid, .form-grid, .communication-grid {
+		grid-template-columns: 1fr;
+	}
+	.section-heading {
+		align-items: stretch;
+		flex-direction: column;
+	}
+	.search-row {
+		width: 100%;
+	}
+	.booking-item {
+		grid-template-columns: 1fr;
+	}
+	.booking-actions {
+		align-items: flex-start;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+	.chat-form {
+		flex-direction: column;
+	}
+}
+</style>
+</head>
+
+<body>
+	<header class="topbar">
+		<a class="brand" href="#"> <span class="brand-mark">S</span> <span>Skill<span
+				class="brand-name">Sphere</span></span>
+		</a>
+
+		<div class="top-actions">
+			<div class="notification-wrap">
+				<button class="btn btn-outline" id="notificationBell" type="button">
+					🔔 Notifications <span id="notificationBadge"
+						class="badge-count hidden">0</span>
+				</button>
+
+				<div id="notificationPopover" class="notification-popover hidden">
+					<div class="popover-head">
+						<strong>Notifications</strong>
+						<button class="btn btn-outline btn-small" id="markAllReadBtn"
+							type="button">Mark all read</button>
+					</div>
+					<div id="notificationList">
+						<div class="loading">Loading notifications…</div>
+					</div>
+				</div>
+			</div>
+
+			<a class="btn btn-outline" href="#messages">💬 Messages</a>
+
+			<div class="user-chip">
+				<span class="avatar" id="userAvatar">C</span> <span id="userName">Customer</span>
+			</div>
+
+			<button class="btn btn-outline" id="logoutBtn" type="button">Log
+				out</button>
+		</div>
+	</header>
+
+	<main>
+		<section class="welcome">
+			<div class="eyebrow">Customer workspace</div>
+			<h1 id="welcomeTitle">Find trusted local services.</h1>
+			<p>Discover skilled professionals, compare services, and manage
+				your bookings in one place.</p>
+			<a class="btn" href="#services">Explore services →</a>
+		</section>
+
+		<section class="stats">
+			<div class="stat">
+				<div class="stat-icon">⌕</div>
+				<div>
+					<strong id="servicesCount">0</strong><small>Available
+						services</small>
+				</div>
+			</div>
+			<div class="stat">
+				<div class="stat-icon">▣</div>
+				<div>
+					<strong id="bookingsCount">0</strong><small>Total bookings</small>
+				</div>
+			</div>
+			<div class="stat">
+				<div class="stat-icon">◷</div>
+				<div>
+					<strong id="pendingCount">0</strong><small>Pending requests</small>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="services">
+			<div class="section-heading">
+				<div>
+					<h2>Explore services</h2>
+					<p class="section-subtitle">Choose a service to request a
+						booking.</p>
+				</div>
+				<div class="search-row">
+					<input class="search-input" id="serviceSearch" type="search"
+						placeholder="Search services or categories">
+					<button class="btn btn-outline" id="refreshServicesBtn"
+						type="button">↻</button>
+				</div>
+			</div>
+			<div id="servicesMessage" class="message" role="status"></div>
+			<div id="servicesContainer" class="service-grid">
+				<div class="loading">Loading services…</div>
+			</div>
+		</section>
+
+		<section class="section hidden" id="bookingSection">
+			<div class="section-heading">
+				<div>
+					<h2>Request a booking</h2>
+					<p class="section-subtitle">Enter your preferred date, time,
+						and address.</p>
+				</div>
+				<button class="btn btn-outline" id="closeBookingBtn" type="button">Close</button>
+			</div>
+
+			<div class="panel">
+				<div class="panel-body">
+					<div id="selectedService" class="selected-service">Selected
+						service</div>
+
+					<form id="bookingForm" class="booking-form"
+						style="margin-top: 16px">
+						<input type="hidden" id="bookingServiceId">
+
+						<div class="form-grid">
+							<div class="form-field">
+								<label for="bookingDate">Preferred date *</label> <input
+									class="field" id="bookingDate" type="date" required>
+							</div>
+							<div class="form-field">
+								<label for="bookingTime">Preferred time *</label> <input
+									class="field" id="bookingTime" type="time" required>
+							</div>
+						</div>
+
+						<div class="form-field">
+							<label for="bookingAddress">Service address *</label> <input
+								class="field" id="bookingAddress" maxlength="250"
+								autocomplete="street-address"
+								placeholder="Enter complete address" required>
+						</div>
+
+						<div class="form-field">
+							<label for="bookingMessageInput">Additional details</label>
+							<textarea id="bookingMessageInput" maxlength="1000"
+								placeholder="Describe your requirements"></textarea>
+						</div>
+
+						<div>
+							<button class="btn btn-primary" id="confirmBookingBtn"
+								type="submit">Confirm booking request</button>
+							<div id="bookingMessageStatus" class="message" role="status"></div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="myBookings">
+			<div class="section-heading">
+				<div>
+					<h2>My bookings</h2>
+					<p class="section-subtitle">Review your requests and their
+						latest status.</p>
+				</div>
+				<button class="btn btn-outline" id="refreshBookingsBtn"
+					type="button">↻ Refresh</button>
+			</div>
+
+			<div class="panel">
+				<div class="panel-header">
+					<strong>Booking history</strong> <span id="bookingHistoryCount"
+						class="section-subtitle">0 bookings</span>
+				</div>
+				<div class="panel-body">
+					<div id="bookingsMessage" class="message" role="status"></div>
+					<div id="bookingsContainer" class="booking-list">
+						<div class="loading">Loading your bookings…</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="messages">
+			<div class="section-heading">
+				<div>
+					<h2>Messages</h2>
+					<p class="section-subtitle">Chat with freelancers connected to
+						your bookings.</p>
+				</div>
+				<button class="btn btn-outline" id="refreshChatBtn" type="button">↻
+					Refresh</button>
+			</div>
+
+			<div class="panel">
+				<div class="panel-body">
+					<div id="chatNotice" class="message" role="status"></div>
+					<div class="communication-grid">
+						<div>
+							<h3>Conversations</h3>
+							<div id="conversationList">
+								<div class="loading">Loading conversations…</div>
+							</div>
+						</div>
+
+						<div class="panel">
+							<div class="panel-header">
+								<strong id="chatTitle">Select a conversation</strong>
+							</div>
+							<div id="chatMessages" class="chat-messages">Select a
+								freelancer to view messages.</div>
+							<form id="chatForm" class="chat-form">
+								<textarea id="chatInput" maxlength="2000"
+									placeholder="Type your message…" required disabled></textarea>
+								<button class="btn btn-primary" id="sendChatBtn" type="submit"
+									disabled>Send</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="footer">
+			© <span id="currentYear"></span> SkillSphere · Connecting people with
+			local skills.
+		</div>
+	</main>
+
+	<script>
+"use strict";
+
+/*
+ * This page is directly under src/main/webapp.
+ * The first URL path segment is the application context.
+ */
+const pathParts = location.pathname.split("/").filter(Boolean);
+const contextPath = pathParts.length ? "/" + pathParts[0] : "";
+const loginUrl = contextPath + "/Project/SkillSphere/customer-login.html";
+
+const state = {
+    customerReady: false,
+    customer: null,
+    services: [],
+    bookings: [],
+    notifications: [],
+    conversations: [],
+    activeConversationId: null
+};
+
+const $ = id => document.getElementById(id);
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function showMessage(element, message, type = "info") {
+    element.textContent = message;
+    element.className = "message show " + type;
+}
+
+function hideMessage(element) {
+    element.textContent = "";
+    element.className = "message";
+}
+
+async function readResponse(response) {
+    const text = await response.text();
+    let data = {};
+
+    if (text) {
+        try {
+            data = JSON.parse(text);
+        } catch (_) {
+            data = text;
+        }
+    }
+
+    if (!response.ok) {
+        const message = typeof data === "string"
+            ? data
+            : (data.error || data.message || "Request failed (" + response.status + ").");
+        throw new Error(message);
+    }
+
+    if (typeof data === "string" &&
+        /^(ERROR|FAILED|INVALID|UNAUTHORIZED)\b/i.test(data.trim())) {
+        throw new Error(data.trim());
+    }
+
+    return data;
+}
+
+async function api(path, options = {}) {
+    const response = await fetch(contextPath + path, {
+        credentials: "same-origin",
+        cache: "no-store",
+        ...options,
+        headers: {
+            "Accept": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    return readResponse(response);
+}
+
+function normalizeList(data, key) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data[key])) return data[key];
+    if (data && Array.isArray(data.data)) return data.data;
+    if (data && Array.isArray(data.results)) return data.results;
+    if (data && Array.isArray(data.notifications)) return data.notifications;
+    if (data && Array.isArray(data.conversations)) return data.conversations;
+    if (data && Array.isArray(data.messages)) return data.messages;
+    return [];
+}
+
+function field(object, ...keys) {
+    for (const key of keys) {
+        if (object && object[key] !== undefined && object[key] !== null) {
+            return object[key];
+        }
+    }
+    return "";
+}
+
+function serviceId(item) {
+    return field(item, "serviceId", "service_id", "id");
+}
+
+function bookingId(item) {
+    return field(item, "bookingId", "booking_id", "id");
+}
+
+function serviceTitle(item) {
+    return field(item, "title", "serviceTitle", "service_title", "serviceName", "service_name", "name") || "Local service";
+}
+
+function money(value) {
+    if (value === "" || value === null || value === undefined) return "Price on request";
+    const number = Number(value);
+    return Number.isFinite(number)
+        ? number.toLocaleString("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:2})
+        : escapeHtml(value);
+}
+
+function dateText(value) {
+    if (!value) return "Date not specified";
+    const date = new Date(String(value).length === 10 ? value + "T00:00:00" : value);
+    return Number.isNaN(date.getTime())
+        ? escapeHtml(value)
+        : date.toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
+}
+
+function iconFor(category) {
+    const value = String(category || "").toLowerCase();
+    if (value.includes("plumb")) return "🔧";
+    if (value.includes("electric")) return "⚡";
+    if (value.includes("clean")) return "🧹";
+    if (value.includes("tutor") || value.includes("teach")) return "📚";
+    if (value.includes("beauty") || value.includes("salon")) return "✂️";
+    if (value.includes("repair")) return "🛠️";
+    if (value.includes("paint")) return "🖌️";
+    if (value.includes("computer") || value.includes("tech")) return "💻";
+    return "✦";
+}
+
+/* ---------------- Session and logout ---------------- */
+
+async function checkCustomerSession() {
+    try {
+        const data = await api("/session-check");
+        const role = String(field(data, "userRole", "role", "user_role") || "").toUpperCase();
+
+        if (role !== "CUSTOMER") {
+            location.replace(loginUrl);
+            return false;
+        }
+
+        state.customerReady = true;
+        state.customer = data;
+
+        const name = field(data, "userName", "fullName", "full_name", "name") || "Customer";
+        $("userName").textContent = name;
+        $("welcomeTitle").textContent = "Welcome back, " + String(name).split(" ")[0] + ".";
+        $("userAvatar").textContent = String(name).trim().charAt(0).toUpperCase() || "C";
+
+        return true;
+    } catch (error) {
+        console.error("Session check:", error);
+        location.replace(loginUrl);
+        return false;
+    }
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async function () {
+    try {
+        await fetch(getContextPath() + "/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } finally {
+        window.location.replace("customer-login.html");
+    }
+});
+
+/* ---------------- Services ---------------- */
+
+function renderServices() {
+    const container = $("servicesContainer");
+    const query = $("serviceSearch").value.trim().toLowerCase();
+
+    const filtered = state.services.filter(item => {
+        const text = [
+            serviceTitle(item),
+            field(item, "category", "serviceCategory", "service_category"),
+            field(item, "description", "details"),
+            field(item, "city", "location")
+        ].join(" ").toLowerCase();
+        return text.includes(query);
+    });
+
+    $("servicesCount").textContent = state.services.length;
+
+    if (!filtered.length) {
+        container.innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>No services found</strong>Try another search or check back later.</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => {
+        const id = serviceId(item);
+        const category = field(item, "category", "serviceCategory", "service_category") || "General";
+        const description = field(item, "description", "details") || "Contact the professional to discuss your requirements.";
+        const city = field(item, "city", "location");
+        const price = field(item, "price", "amount", "servicePrice", "service_price");
+
+        return `
+            <article class="service-card">
+                <div class="service-top">
+                    <div class="service-icon">${iconFor(category)}</div>
+                    <span class="category">${escapeHtml(category)}</span>
+                </div>
+                <h3>${escapeHtml(serviceTitle(item))}</h3>
+                <p class="service-description">${escapeHtml(description)}</p>
+                <div class="service-meta">${city ? "⌖ " + escapeHtml(city) + " · " : ""}✓ Service listing</div>
+                <div class="service-bottom">
+                    <div class="price">${money(price)}</div>
+                    <button class="btn btn-primary btn-small" data-book-service="${escapeHtml(id)}" ${id === "" ? "disabled" : ""}>Book service</button>
+                </div>
+            </article>`;
+    }).join("");
+
+    container.querySelectorAll("[data-book-service]").forEach(button => {
+        button.addEventListener("click", () => {
+            const item = state.services.find(s => String(serviceId(s)) === button.dataset.bookService);
+            if (item) openBooking(item);
+        });
+    });
+}
+
+async function loadServices() {
+    hideMessage($("servicesMessage"));
+    $("servicesContainer").innerHTML = '<div class="loading">Loading services…</div>';
+
+    try {
+        state.services = normalizeList(await api("/api/services"), "services");
+        renderServices();
+    } catch (error) {
+        $("servicesContainer").innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Could not load services</strong>' + escapeHtml(error.message) + '</div>';
+        showMessage($("servicesMessage"), error.message, "error");
+    }
+}
+
+function openBooking(item) {
+    if (!state.customerReady) {
+        showMessage($("servicesMessage"), "Please sign in as a customer first.", "error");
+        return;
+    }
+
+    $("bookingServiceId").value = serviceId(item);
+    $("selectedService").textContent = serviceTitle(item) + " · " + money(field(item, "price", "amount"));
+    $("bookingDate").min = new Date().toLocaleDateString("en-CA");
+    hideMessage($("bookingMessageStatus"));
+    $("bookingSection").classList.remove("hidden");
+    $("bookingSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------------- Bookings ---------------- */
+
+function renderBookings() {
+    const container = $("bookingsContainer");
+    const bookings = state.bookings;
+
+    $("bookingsCount").textContent = bookings.length;
+    $("bookingHistoryCount").textContent = bookings.length + (bookings.length === 1 ? " booking" : " bookings");
+    $("pendingCount").textContent = bookings.filter(b => String(field(b, "status")).toUpperCase() === "PENDING").length;
+
+    if (!bookings.length) {
+        container.innerHTML = '<div class="empty"><strong>No bookings yet</strong>Your service requests will appear here.</div>';
+        return;
+    }
+
+    container.innerHTML = bookings.map(b => {
+        const id = bookingId(b);
+        const status = String(field(b, "status") || "PENDING").toUpperCase();
+        const title = field(b, "serviceTitle", "service_title", "serviceName", "service_name", "title") || "Service booking";
+        const date = field(b, "bookingDate", "booking_date");
+        const time = field(b, "bookingTime", "booking_time");
+        const address = field(b, "address", "serviceAddress", "service_address");
+        const amount = field(b, "amount", "price");
+        const canCancel = status === "PENDING" && id !== "";
+
+        return `
+            <article class="booking-item">
+                <div>
+                    <p class="booking-title">${escapeHtml(title)}</p>
+                    <p class="booking-detail">Booking ID: ${escapeHtml(id || "—")} · ${dateText(date)} ${time ? " at " + escapeHtml(time) : ""}</p>
+                    ${address ? `<p class="booking-detail">⌖ ${escapeHtml(address)}</p>` : ""}
+                    <p class="booking-detail">Amount: <strong>${money(amount)}</strong></p>
+                </div>
+                <div class="booking-actions">
+                    <span class="status status-${status.toLowerCase()}">${escapeHtml(status.toLowerCase())}</span>
+                    ${canCancel ? `<button class="btn btn-danger btn-small" data-cancel-booking="${escapeHtml(id)}">Cancel booking</button>` : ""}
+                    <button class="btn btn-outline btn-small" data-chat-booking="${escapeHtml(id)}">Message freelancer</button>
+                </div>
+            </article>`;
+    }).join("");
+
+    container.querySelectorAll("[data-cancel-booking]").forEach(button => {
+        button.addEventListener("click", () => cancelBooking(button.dataset.cancelBooking, button));
+    });
+
+    container.querySelectorAll("[data-chat-booking]").forEach(button => {
+        button.addEventListener("click", () => {
+            const booking = bookings.find(b => String(bookingId(b)) === button.dataset.chatBooking);
+            if (!booking) return;
+
+            const conversationId = field(booking, "conversationId", "conversation_id");
+            const freelancerId = field(booking, "freelancerId", "freelancer_id");
+
+            if (conversationId !== "") {
+                openConversation(conversationId, field(booking, "freelancerName", "freelancer_name") || "Freelancer");
+            } else if (freelancerId !== "") {
+                showMessage($("chatNotice"), "The booking has a freelancer, but the backend must create or return a conversation ID before chat can open.", "info");
+                $("messages").scrollIntoView({behavior:"smooth"});
+            } else {
+                showMessage($("chatNotice"), "The booking response does not include a freelancer ID yet. Update the booking API to return freelancerId.", "error");
+                $("messages").scrollIntoView({behavior:"smooth"});
+            }
+        });
+    });
+}
+
+async function loadBookings() {
+    hideMessage($("bookingsMessage"));
+    $("bookingsContainer").innerHTML = '<div class="loading">Loading bookings…</div>';
+
+    try {
+        state.bookings = normalizeList(await api("/api/bookings"), "bookings");
+        renderBookings();
+    } catch (error) {
+        $("bookingsContainer").innerHTML = '<div class="empty"><strong>Could not load bookings</strong>' + escapeHtml(error.message) + '</div>';
+        showMessage($("bookingsMessage"), error.message, "error");
+    }
+}
+
+$("bookingForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const serviceIdValue = $("bookingServiceId").value;
+    const date = $("bookingDate").value;
+    const time = $("bookingTime").value;
+    const address = $("bookingAddress").value.trim();
+    const message = $("bookingMessageInput").value.trim();
+
+    if (!serviceIdValue || !date || !time || !address) {
+        showMessage($("bookingMessageStatus"), "Complete all required fields.", "error");
+        return;
+    }
+
+    const selectedDate = new Date(date + "T" + time);
+    if (Number.isNaN(selectedDate.getTime()) || selectedDate.getTime() < Date.now()) {
+        showMessage($("bookingMessageStatus"), "Choose a future date and time.", "error");
+        return;
+    }
+
+    const button = $("confirmBookingBtn");
+    button.disabled = true;
+    button.textContent = "Submitting…";
+
+    try {
+        await api("/api/bookings", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({
+                serviceId: Number(serviceIdValue),
+                bookingDate: date,
+                bookingTime: time,
+                address: address,
+                message: message
+            })
+        });
+
+        showMessage($("bookingMessageStatus"), "Booking request submitted successfully.", "success");
+        $("bookingForm").reset();
+        $("bookingServiceId").value = "";
+
+        await Promise.all([loadBookings(), loadNotifications()]);
+        $("myBookings").scrollIntoView({behavior:"smooth"});
+    } catch (error) {
+        showMessage($("bookingMessageStatus"), error.message || "Could not create booking.", "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Confirm booking request";
+    }
+});
+
+async function cancelBooking(id, button) {
+    if (!confirm("Cancel this booking request?")) return;
+
+    button.disabled = true;
+    button.textContent = "Cancelling…";
+
+    try {
+        await api("/api/bookings/" + encodeURIComponent(id) + "/cancel", {method:"POST"});
+        showMessage($("bookingsMessage"), "Booking cancelled.", "success");
+        await loadBookings();
+        await loadNotifications();
+    } catch (error) {
+        showMessage($("bookingsMessage"), error.message || "Unable to cancel booking.", "error");
+        button.disabled = false;
+        button.textContent = "Cancel booking";
+    }
+}
+
+/* ---------------- Notifications ---------------- */
+
+function notificationId(item) {
+    return field(item, "notificationId", "notification_id", "id");
+}
+
+function isUnread(item) {
+    const value = field(item, "isRead", "is_read", "read");
+    return value === false || value === 0 || value === "0" || value === "false";
+}
+
+function renderNotifications() {
+    const container = $("notificationList");
+    const unread = state.notifications.filter(isUnread).length;
+
+    $("notificationBadge").textContent = unread > 99 ? "99+" : unread;
+    $("notificationBadge").classList.toggle("hidden", unread === 0);
+
+    if (!state.notifications.length) {
+        container.innerHTML = '<div class="empty">No notifications yet.</div>';
+        return;
+    }
+
+    container.innerHTML = state.notifications.map(item => {
+        const id = notificationId(item);
+        const title = field(item, "title") || "Notification";
+        const body = field(item, "message", "body") || "";
+        const created = field(item, "createdAt", "created_at");
+        const unreadClass = isUnread(item) ? "unread" : "";
+
+        return `
+            <div class="notification-item ${unreadClass}">
+                <strong>${escapeHtml(title)}</strong>
+                <p>${escapeHtml(body)}</p>
+                <small>${escapeHtml(created || "")}</small>
+                ${isUnread(item) && id !== "" ? `<button class="btn btn-outline btn-small" data-read-notification="${escapeHtml(id)}">Mark read</button>` : ""}
+            </div>`;
+    }).join("");
+
+    container.querySelectorAll("[data-read-notification]").forEach(button => {
+        button.addEventListener("click", () => markNotificationRead(button.dataset.readNotification));
+    });
+}
+
+async function loadNotifications() {
+    try {
+        const [listResult, countResult] = await Promise.all([
+            api("/api/notifications"),
+            api("/api/notifications/unread-count")
+        ]);
+
+        state.notifications = normalizeList(listResult, "notifications");
+
+        const unreadCount = Number(
+            typeof countResult === "number"
+                ? countResult
+                : field(countResult, "unreadCount", "unread_count", "count")
+        );
+
+        renderNotifications();
+
+        if (Number.isFinite(unreadCount) && unreadCount >= 0) {
+            $("notificationBadge").textContent = unreadCount > 99 ? "99+" : unreadCount;
+            $("notificationBadge").classList.toggle("hidden", unreadCount === 0);
+        }
+    } catch (error) {
+        console.error("Load notifications:", error);
+        $("notificationList").innerHTML =
+            '<div class="empty">Unable to load notifications. Check the notification API.</div>';
+    }
+}
+
+async function markNotificationRead(id) {
+    try {
+        await api("/api/notifications/" + encodeURIComponent(id) + "/read", {method:"POST"});
+        await loadNotifications();
+    } catch (error) {
+        console.error("Mark notification read:", error);
+    }
+}
+
+async function markAllNotificationsRead() {
+    try {
+        await api("/api/notifications/read-all", {method:"POST"});
+        await loadNotifications();
+    } catch (error) {
+        console.error("Mark all read:", error);
+    }
+}
+
+$("notificationBell").addEventListener("click", async () => {
+    $("notificationPopover").classList.toggle("hidden");
+    if (!$("notificationPopover").classList.contains("hidden")) {
+        await loadNotifications();
+    }
+});
+
+$("markAllReadBtn").addEventListener("click", markAllNotificationsRead);
+
+document.addEventListener("click", event => {
+    const wrap = document.querySelector(".notification-wrap");
+    if (wrap && !wrap.contains(event.target)) {
+        $("notificationPopover").classList.add("hidden");
+    }
+});
+
+/* ---------------- Customer-freelancer chat ----------------
+ * Expected backend contract:
+ * GET  /api/chat/conversations
+ * GET  /api/chat/conversations/{id}/messages
+ * POST /api/chat/conversations/{id}/messages
+ *
+ * The server must verify conversation membership on every request.
+ */
+
+function conversationId(item) {
+    return field(item, "conversationId", "conversation_id", "id");
+}
+
+function renderConversations() {
+    const container = $("conversationList");
+
+    if (!state.conversations.length) {
+        container.innerHTML = '<div class="empty"><strong>No conversations yet</strong>Conversations will appear when the chat backend is available.</div>';
+        return;
+    }
+
+    container.innerHTML = state.conversations.map(item => {
+        const id = conversationId(item);
+        const name = field(item, "freelancerName", "freelancer_name", "otherUserName", "other_user_name", "name") || "Freelancer";
+        const preview = field(item, "lastMessage", "last_message") || "Open conversation";
+        const active = String(id) === String(state.activeConversationId) ? "active" : "";
+
+        return `
+            <button type="button" class="conversation-button ${active}"
+                data-conversation-id="${escapeHtml(id)}"
+                data-conversation-name="${escapeHtml(name)}">
+                <strong>${escapeHtml(name)}</strong>
+                <small>${escapeHtml(preview)}</small>
+            </button>`;
+    }).join("");
+
+    container.querySelectorAll("[data-conversation-id]").forEach(button => {
+        button.addEventListener("click", () => {
+            openConversation(button.dataset.conversationId, button.dataset.conversationName);
+        });
+    });
+}
+
+async function loadConversations() {
+    try {
+        state.conversations = normalizeList(
+            await api("/api/chat/conversations"),
+            "conversations"
+        );
+        renderConversations();
+        hideMessage($("chatNotice"));
+    } catch (error) {
+        console.error("Load conversations:", error);
+        $("conversationList").innerHTML =
+            '<div class="empty"><strong>Could not load conversations</strong>' +
+            'The chat API may not be implemented yet.</div>';
+        showMessage($("chatNotice"), "Chat backend unavailable: " + error.message, "error");
+    }
+}
+
+async function openConversation(id, name) {
+    if (!id) return;
+
+    state.activeConversationId = id;
+    $("chatTitle").textContent = name || "Conversation";
+    $("chatMessages").textContent = "Loading messages…";
+    $("chatInput").disabled = true;
+    $("sendChatBtn").disabled = true;
+
+    renderConversations();
+
+    try {
+        const result = await api(
+            "/api/chat/conversations/" + encodeURIComponent(id) + "/messages"
+        );
+
+        const messages = normalizeList(result, "messages");
+        renderChatMessages(messages);
+
+        $("chatInput").disabled = false;
+        $("sendChatBtn").disabled = false;
+        hideMessage($("chatNotice"));
+    } catch (error) {
+        $("chatMessages").textContent = "Could not load messages.";
+        showMessage($("chatNotice"), "Unable to load chat: " + error.message, "error");
+    }
+}
+
+function renderChatMessages(messages) {
+    const container = $("chatMessages");
+
+    if (!messages.length) {
+        container.innerHTML = '<div class="empty">No messages yet. Send the first message.</div>';
+        return;
+    }
+
+    const currentUserId = field(state.customer, "userId", "user_id", "id");
+
+    container.innerHTML = messages.map(item => {
+        const senderId = field(item, "senderId", "sender_id", "userId", "user_id");
+        const mine = String(senderId) === String(currentUserId);
+        const content = field(item, "message", "content", "messageText", "message_text");
+        const created = field(item, "createdAt", "created_at", "sentAt", "sent_at");
+
+        return `
+            <div class="chat-bubble ${mine ? "mine" : ""}">
+                ${escapeHtml(content)}
+                <small>${escapeHtml(created || "")}</small>
+            </div>`;
+    }).join("");
+
+    container.scrollTop = container.scrollHeight;
+}
+
+$("chatForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const text = $("chatInput").value.trim();
+    const id = state.activeConversationId;
+
+    if (!id || !text) return;
+
+    $("sendChatBtn").disabled = true;
+
+    try {
+        await api(
+            "/api/chat/conversations/" + encodeURIComponent(id) + "/messages",
+            {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({message:text})
+            }
+        );
+
+        $("chatInput").value = "";
+        await openConversation(id, $("chatTitle").textContent);
+    } catch (error) {
+        showMessage($("chatNotice"), "Message could not be sent: " + error.message, "error");
+    } finally {
+        $("sendChatBtn").disabled = false;
+    }
+});
+
+/* ---------------- Buttons and initialization ---------------- */
+
+$("serviceSearch").addEventListener("input", renderServices);
+$("refreshServicesBtn").addEventListener("click", loadServices);
+$("refreshBookingsBtn").addEventListener("click", loadBookings);
+$("refreshChatBtn").addEventListener("click", async () => {
+    await loadConversations();
+    if (state.activeConversationId) {
+        await openConversation(state.activeConversationId, $("chatTitle").textContent);
+    }
+});
+
+$("closeBookingBtn").addEventListener("click", () => {
+    $("bookingSection").classList.add("hidden");
+    $("bookingForm").reset();
+    $("bookingServiceId").value = "";
+});
+
+$("logoutBtn").addEventListener("click", logout);
+$("currentYear").textContent = new Date().getFullYear();
+
+(async function initDashboard() {
+    const authenticated = await checkCustomerSession();
+    if (!authenticated) return;
+
+    await Promise.all([
+        loadServices(),
+        loadBookings(),
+        loadNotifications(),
+        loadConversations()
+    ]);
+})();
+</script>
+</body>
+</html>

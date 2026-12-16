@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Jobs | SkillSphere</title>
+
+<style>
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+}
+
+body {
+	background: #f4f7fc;
+	color: #172554;
+	min-height: 100vh;
+}
+
+header {
+	background: #fff;
+	border-bottom: 1px solid #e5eaf3;
+	padding: 17px 6%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+}
+
+.brand {
+	color: #285eea;
+	font-size: 25px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.back-link {
+	color: #285eea;
+	text-decoration: none;
+	font-weight: bold;
+	font-size: 14px;
+}
+
+main {
+	max-width: 1250px;
+	margin: 35px auto;
+	padding: 0 22px;
+}
+
+.intro {
+	margin-bottom: 25px;
+}
+
+.intro h1 {
+	font-size: 32px;
+	margin-bottom: 10px;
+}
+
+.intro p {
+	color: #64748b;
+	line-height: 1.6;
+}
+
+.search-panel {
+	background: white;
+	padding: 22px;
+	border-radius: 15px;
+	box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+	margin-bottom: 28px;
+}
+
+.filters {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr auto;
+	gap: 12px;
+}
+
+input, select {
+	width: 100%;
+	min-width: 0;
+	padding: 13px;
+	border: 1px solid #d7dfed;
+	border-radius: 8px;
+	background: white;
+	color: #172554;
+	outline: none;
+	font-size: 14px;
+}
+
+input:focus, select:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px #dbeafe;
+}
+
+button {
+	border: none;
+	border-radius: 8px;
+	padding: 12px 18px;
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 14px;
+}
+
+.primary {
+	background: #2864ee;
+	color: white;
+}
+
+.primary:hover {
+	background: #1d4ed8;
+}
+
+.secondary {
+	background: #eef2ff;
+	color: #285eea;
+}
+
+.section-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 17px;
+}
+
+.section-heading h2 {
+	font-size: 22px;
+}
+
+#jobCount {
+	color: #64748b;
+	font-size: 14px;
+}
+
+#notice {
+	display: none;
+	padding: 14px 16px;
+	margin-bottom: 18px;
+	border-radius: 9px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+#notice.info {
+	display: block;
+	background: #eaf2ff;
+	color: #1d4ed8;
+}
+
+#notice.error {
+	display: block;
+	background: #fff0f0;
+	color: #b42318;
+}
+
+#notice.success {
+	display: block;
+	background: #eaf8ef;
+	color: #187443;
+}
+
+#jobsList {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.job-card {
+	display: flex;
+	flex-direction: column;
+	background: white;
+	border-radius: 15px;
+	padding: 24px;
+	box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+	min-width: 0;
+}
+
+.job-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.job-card h3 {
+	font-size: 20px;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.category {
+	display: inline-block;
+	margin-top: 9px;
+	background: #eef2ff;
+	color: #4338ca;
+	border-radius: 20px;
+	padding: 6px 10px;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.status {
+	background: #e8f8ef;
+	color: #187443;
+	border-radius: 20px;
+	padding: 6px 10px;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.description {
+	color: #64748b;
+	line-height: 1.7;
+	font-size: 14px;
+	margin-bottom: 20px;
+	overflow-wrap: anywhere;
+}
+
+.job-details {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-top: auto;
+	padding: 16px 0;
+	border-top: 1px solid #edf0f6;
+	border-bottom: 1px solid #edf0f6;
+}
+
+.detail-label {
+	display: block;
+	color: #94a3b8;
+	font-size: 12px;
+	margin-bottom: 5px;
+}
+
+.detail-value {
+	font-size: 14px;
+	font-weight: bold;
+	overflow-wrap: anywhere;
+}
+
+.job-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-top: 17px;
+}
+
+.budget {
+	color: #166534;
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.apply-button:disabled {
+	background: #94a3b8;
+	cursor: not-allowed;
+}
+
+.empty-state {
+	grid-column: 1/-1;
+	background: white;
+	padding: 45px 20px;
+	border-radius: 15px;
+	text-align: center;
+	color: #64748b;
+	line-height: 1.8;
+}
+
+.empty-state h3 {
+	color: #172554;
+	margin-bottom: 8px;
+}
+
+.getting-started {
+	background: white;
+	margin-top: 30px;
+	padding: 25px;
+	border-radius: 15px;
+	line-height: 1.8;
+	color: #64748b;
+}
+
+.getting-started h2 {
+	color: #172554;
+	font-size: 20px;
+	margin-bottom: 8px;
+}
+
+footer {
+	text-align: center;
+	padding: 25px;
+	color: #64748b;
+	font-size: 13px;
+}
+
+@media ( max-width : 900px) {
+	.filters {
+		grid-template-columns: 1fr 1fr;
+	}
+	#jobsList {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media ( max-width : 520px) {
+	header {
+		padding: 16px 5%;
+	}
+	main {
+		margin-top: 25px;
+		padding: 0 14px;
+	}
+	.intro h1 {
+		font-size: 27px;
+	}
+	.filters {
+		grid-template-columns: 1fr;
+	}
+	.job-card {
+		padding: 18px;
+	}
+	.job-footer {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+</style>
+</head>
+
+<body>
+	<header>
+		<a href="index.html" class="brand">SkillSphere</a> <a
+			href="freelancer-dashboard.html" class="back-link"> ← Back to
+			Dashboard </a>
+	</header>
+
+	<main>
+		<section class="intro">
+			<h1>Find Local Jobs</h1>
+			<p>Discover opportunities near you, explore customer requests,
+				and apply for work that matches your skills.</p>
+		</section>
+
+		<section class="search-panel">
+			<form id="searchForm">
+				<div class="filters">
+					<input type="search" id="search"
+						placeholder="Search jobs or skills..." aria-label="Search jobs">
+
+					<select id="category" aria-label="Filter by category">
+						<option value="">All categories</option>
+						<option value="Plumbing">Plumbing</option>
+						<option value="Electrical">Electrical</option>
+						<option value="Tutoring">Tutoring</option>
+						<option value="Cleaning">Cleaning</option>
+						<option value="Home Repair">Home Repair</option>
+						<option value="Gardening">Gardening</option>
+						<option value="IT Services">IT Services</option>
+						<option value="Other">Other</option>
+					</select> <input type="search" id="location" placeholder="Location"
+						aria-label="Filter by location">
+
+					<button type="submit" class="primary">Search Jobs</button>
+				</div>
+			</form>
+
+			<button type="button" class="secondary" id="clearFilters"
+				style="margin-top: 12px">Clear filters</button>
+		</section>
+
+		<div id="notice" role="status" aria-live="polite"></div>
+
+		<section>
+			<div class="section-heading">
+				<h2>Available Jobs</h2>
+				<span id="jobCount">Loading jobs...</span>
+			</div>
+
+			<div id="jobsList">
+				<div class="empty-state">Loading available jobs...</div>
+			</div>
+		</section>
+
+		<section class="getting-started">
+			<h2>Tips for freelancers</h2>
+			<p>Keep your profile updated, read the job requirements
+				carefully, and apply only for work that matches your skills and
+				availability. Your application status will initially be Pending.</p>
+		</section>
+	</main>
+
+	<footer>
+		© <span id="year"></span> SkillSphere. Local Skills. Real
+		Opportunities.
+	</footer>
+
+	<script>
+        const contextPath = window.location.pathname.substring(
+            0,
+            window.location.pathname.lastIndexOf("/")
+        );
+
+        const jobsList = document.getElementById("jobsList");
+        const jobCount = document.getElementById("jobCount");
+        const notice = document.getElementById("notice");
+        const searchForm = document.getElementById("searchForm");
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        function showNotice(text, type) {
+            notice.textContent = text;
+            notice.className = type;
+        }
+
+        function clearNotice() {
+            notice.textContent = "";
+            notice.className = "";
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[char];
+            });
+        }
+
+        function formatBudget(value) {
+            const amount = Number(value);
+
+            if (!Number.isFinite(amount)) {
+                return "Budget not specified";
+            }
+
+            return new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function formatDate(value) {
+            if (!value) {
+                return "Recently posted";
+            }
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return "Recently posted";
+            }
+
+            return date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        function renderJobs(jobs) {
+            jobsList.replaceChildren();
+
+            jobCount.textContent =
+                jobs.length + (jobs.length === 1 ? " job found" : " jobs found");
+
+            if (jobs.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "No jobs found";
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent =
+                    "Try another keyword, category, or location.";
+
+                empty.append(heading, paragraph);
+                jobsList.appendChild(empty);
+                return;
+            }
+
+            jobs.forEach(function (job) {
+                const card = document.createElement("article");
+                card.className = "job-card";
+
+                // Escape all database values before inserting them into HTML.
+                card.innerHTML = `
+                    <div class="job-top">
+                        <div>
+                            <h3>${escapeHtml(job.title)}</h3>
+                            <span class="category">
+                                ${escapeHtml(job.category)}
+                            </span>
+                        </div>
+                        <span class="status">Open</span>
+                    </div>
+
+                    <p class="description">
+                        ${escapeHtml(job.description)}
+                    </p>
+
+                    <div class="job-details">
+                        <div>
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">
+                                ${escapeHtml(job.location)}
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="detail-label">Posted on</span>
+                            <span class="detail-value">
+                                ${escapeHtml(formatDate(job.createdAt))}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="job-footer">
+                        <span class="budget">
+                            ${escapeHtml(formatBudget(job.budget))}
+                        </span>
+
+                        <button
+                            type="button"
+                            class="primary apply-button"
+                            data-job-id="${Number(job.jobId)}">
+                            Apply Now
+                        </button>
+                    </div>
+                `;
+
+                jobsList.appendChild(card);
+            });
+        }
+
+        async function loadJobs() {
+            clearNotice();
+
+            jobCount.textContent = "Loading...";
+            jobsList.innerHTML =
+                '<div class="empty-state">Loading jobs...</div>';
+
+            const params = new URLSearchParams();
+
+            const search = document.getElementById("search").value.trim();
+            const category = document.getElementById("category").value;
+            const location = document.getElementById("location").value.trim();
+
+            if (search) params.set("search", search);
+            if (category) params.set("category", category);
+            if (location) params.set("location", location);
+
+            try {
+                const response = await fetch(
+                    contextPath + "/jobs?" + params.toString(),
+                    {
+                        method: "GET",
+                        credentials: "same-origin",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (response.status === 401) {
+                    showNotice(
+                        "Please log in as a freelancer to view available jobs.",
+                        "error"
+                    );
+                    jobsList.replaceChildren();
+                    jobCount.textContent = "Login required";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Server returned " + response.status);
+                }
+
+                const jobs = await response.json();
+                renderJobs(jobs);
+
+            } catch (error) {
+                console.error("Unable to load jobs:", error);
+
+                jobsList.innerHTML =
+                    '<div class="empty-state">' +
+                    '<h3>Unable to load jobs</h3>' +
+                    '<p>Please check your server and try again.</p>' +
+                    '</div>';
+
+                jobCount.textContent = "Unavailable";
+
+                showNotice(
+                    "Could not connect to the jobs service. Check Tomcat and the Eclipse console.",
+                    "error"
+                );
+            }
+        }
+
+        async function applyForJob(jobId, button) {
+            clearNotice();
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+
+            try {
+                const data = new URLSearchParams();
+                data.set("jobId", String(jobId));
+
+                const response = await fetch(contextPath + "/jobs", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded;charset=UTF-8",
+                        "Accept": "application/json"
+                    },
+                    body: data.toString()
+                });
+
+                const result = await response.json();
+
+                if (response.ok &&
+                    result.message === "APPLICATION_SUBMITTED") {
+
+                    button.textContent = "Applied";
+                    button.disabled = true;
+
+                    showNotice(
+                        "Your application was submitted successfully.",
+                        "success"
+                    );
+
+                } else if (result.error === "ALREADY_APPLIED") {
+                    button.textContent = "Already Applied";
+                    button.disabled = true;
+
+                    showNotice(
+                        "You have already applied for this job.",
+                        "info"
+                    );
+
+                } else if (result.error === "LOGIN_REQUIRED") {
+                    button.disabled = false;
+                    button.textContent = "Apply Now";
+
+                    showNotice(
+                        "Please log in as a freelancer to apply.",
+                        "error"
+                    );
+
+                } else if (result.error === "JOB_NOT_AVAILABLE") {
+                    button.disabled = true;
+                    button.textContent = "Unavailable";
+
+                    showNotice(
+                        "This job is no longer available.",
+                        "error"
+                    );
+
+                } else {
+                    throw new Error(result.error || "Application failed");
+                }
+
+            } catch (error) {
+                console.error("Unable to submit application:", error);
+
+                button.disabled = false;
+                button.textContent = "Apply Now";
+
+                showNotice(
+                    "Could not submit your application. Please try again.",
+                    "error"
+                );
+            }
+        }
+
+        searchForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            loadJobs();
+        });
+
+        document.getElementById("clearFilters")
+            .addEventListener("click", function () {
+                document.getElementById("search").value = "";
+                document.getElementById("category").value = "";
+                document.getElementById("location").value = "";
+                loadJobs();
+            });
+
+        jobsList.addEventListener("click", function (event) {
+            const button = event.target.closest(".apply-button");
+
+            if (!button || button.disabled) {
+                return;
+            }
+
+            const jobId = Number(button.dataset.jobId);
+
+            if (!Number.isInteger(jobId) || jobId <= 0) {
+                showNotice("Invalid job ID.", "error");
+                return;
+            }
+
+            applyForJob(jobId, button);
+        });
+
+        // Initial load.
+        loadJobs();
+    </script>
+</body>
+</html>

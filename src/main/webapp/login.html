@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSphere | Choose Login</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	background: #f5f8ff;
+	color: #172554;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+header {
+	padding: 20px 6%;
+	background: white;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+header a {
+	text-decoration: none;
+	color: #17469b;
+	font-size: 26px;
+	font-weight: bold;
+}
+
+main {
+	width: 90%;
+	max-width: 1050px;
+	margin: auto;
+	padding: 55px 0;
+	text-align: center;
+}
+
+h1 {
+	font-size: clamp(28px, 4vw, 38px);
+	margin-bottom: 10px;
+}
+
+.subtitle {
+	color: #64748b;
+	margin-bottom: 35px;
+}
+
+.login-options {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 22px;
+	text-align: left;
+}
+
+.login-card {
+	background: white;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	padding: 28px 22px;
+	text-decoration: none;
+	color: #172554;
+	display: flex;
+	flex-direction: column;
+	min-height: 245px;
+	transition: 0.2s;
+}
+
+.login-card:hover {
+	transform: translateY(-5px);
+	border-color: #93c5fd;
+	box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+}
+
+.icon {
+	font-size: 35px;
+	margin-bottom: 18px;
+}
+
+.login-card h2 {
+	font-size: 21px;
+	margin-bottom: 10px;
+}
+
+.login-card p {
+	color: #64748b;
+	font-size: 14px;
+	line-height: 1.6;
+	margin-bottom: 22px;
+}
+
+.continue {
+	color: #2563eb;
+	font-weight: bold;
+	margin-top: auto;
+}
+
+.admin-card {
+	border-color: #d8ccff;
+	background: #fbfaff;
+}
+
+.admin-card .continue {
+	color: #6d28d9;
+}
+
+.back-link {
+	display: inline-block;
+	margin-top: 30px;
+	color: #2563eb;
+	text-decoration: none;
+}
+
+footer {
+	text-align: center;
+	padding: 20px;
+	color: #64748b;
+	font-size: 13px;
+	background: white;
+	border-top: 1px solid #e2e8f0;
+}
+
+@media ( max-width : 750px) {
+	.login-options {
+		grid-template-columns: 1fr;
+	}
+	.login-card {
+		min-height: 210px;
+	}
+}
+</style>
+</head>
+
+<body>
+	<header>
+		<a href="index.html">SkillSphere</a>
+	</header>
+
+	<main>
+		<h1>Welcome to SkillSphere</h1>
+		<p class="subtitle">Choose your account type to continue.</p>
+
+		<div class="login-options">
+			<a href="customer-login.html" class="login-card">
+				<div class="icon">🔍</div>
+				<h2>Login as Customer</h2>
+				<p>Discover local services and hire professionals for your
+					requirements.</p> <span class="continue">Customer Login →</span>
+			</a> <a href="freelancer-login.html" class="login-card">
+				<div class="icon">💼</div>
+				<h2>Login as Freelancer</h2>
+				<p>Explore opportunities, find work, and manage your
+					applications.</p> <span class="continue">Freelancer Login →</span>
+			</a> <a href="admin-login.html" class="login-card admin-card">
+				<div class="icon">🛡️</div>
+				<h2>Login as Admin</h2>
+				<p>Access the administration portal to manage users, jobs, and
+					applications.</p> <span class="continue">Admin Login →</span>
+			</a>
+		</div>
+
+		<a href="index.html" class="back-link">← Back to Home</a>
+	</main>
+
+	<footer>
+		© <span id="currentYear"></span> SkillSphere. All rights reserved.
+	</footer>
+
+	<script>
+		document.getElementById("currentYear").textContent = new Date()
+				.getFullYear();
+	</script>
+</body>
+</html>

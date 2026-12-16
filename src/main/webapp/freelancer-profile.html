@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Profile | SkillSphere</title>
+
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+	rel="stylesheet">
+
+<style>
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #f4f7fc;
+	color: #20304a;
+	font-family: 'Poppins', sans-serif;
+}
+
+header {
+	background: white;
+	padding: 18px 6%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	box-shadow: 0 2px 12px #0000000d;
+}
+
+header h2 {
+	color: #2864ed;
+	margin: 0;
+}
+
+a {
+	text-decoration: none;
+	color: #2864ed;
+	font-weight: 600;
+}
+
+main {
+	max-width: 950px;
+	margin: 35px auto;
+	padding: 0 20px;
+}
+
+.card {
+	background: white;
+	padding: 30px;
+	border-radius: 18px;
+	box-shadow: 0 8px 30px #1d355710;
+	margin-bottom: 24px;
+}
+
+h1 {
+	margin-top: 0;
+}
+
+.subtitle {
+	color: #718096;
+	margin-top: -8px;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.full-width {
+	grid-column: 1/-1;
+}
+
+label {
+	font-weight: 600;
+	font-size: 14px;
+}
+
+input, textarea {
+	width: 100%;
+	padding: 13px;
+	border: 1px solid #d9e1ef;
+	border-radius: 9px;
+	font: inherit;
+	font-size: 14px;
+}
+
+textarea {
+	resize: vertical;
+	min-height: 110px;
+}
+
+input:focus, textarea:focus {
+	outline: 2px solid #c8d8ff;
+	border-color: #2864ed;
+}
+
+.readonly {
+	background: #f2f5fa;
+}
+
+button {
+	border: none;
+	border-radius: 9px;
+	padding: 13px 22px;
+	background: #2864ed;
+	color: white;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #174fc9;
+}
+
+.secondary {
+	background: #e8eefb;
+	color: #244b9c;
+}
+
+.actions {
+	display: flex;
+	gap: 12px;
+	margin-top: 25px;
+	flex-wrap: wrap;
+}
+
+#status {
+	margin-top: 15px;
+	font-size: 14px;
+}
+
+@media ( max-width : 650px) {
+	.form-grid {
+		grid-template-columns: 1fr;
+	}
+	.full-width {
+		grid-column: auto;
+	}
+	.card {
+		padding: 20px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<header>
+		<h2>SkillSphere</h2>
+		<a href="freelancer-dashboard.html">← Back to Dashboard</a>
+	</header>
+
+	<main>
+		<section class="card">
+			<h1>My Freelancer Profile</h1>
+			<p class="subtitle">Keep your professional information updated so
+				customers can learn about you.</p>
+		</section>
+
+		<form id="profileForm">
+			<section class="card">
+				<h2>Personal Information</h2>
+
+				<div class="form-grid">
+					<div class="field">
+						<label for="fullName">Full Name</label> <input id="fullName"
+							name="fullName" required maxlength="100">
+					</div>
+
+					<div class="field">
+						<label for="email">Email Address</label> <input id="email"
+							name="email" type="email" class="readonly" readonly>
+					</div>
+
+					<div class="field">
+						<label for="phone">Phone Number</label> <input id="phone"
+							name="phone" type="tel" maxlength="20">
+					</div>
+
+					<div class="field">
+						<label for="city">City</label> <input id="city" name="city"
+							maxlength="100">
+					</div>
+				</div>
+			</section>
+
+			<section class="card">
+				<h2>Professional Information</h2>
+
+				<div class="form-grid">
+					<div class="field full-width">
+						<label for="skills">Skills</label> <input id="skills"
+							name="skills" placeholder="e.g. Web Development, Java, Testing">
+					</div>
+
+					<div class="field">
+						<label for="experienceYears">Years of Experience</label> <input
+							id="experienceYears" name="experienceYears" type="number" min="0"
+							max="60" value="0">
+					</div>
+
+					<div class="field">
+						<label for="hourlyRate">Hourly Rate (₹)</label> <input
+							id="hourlyRate" name="hourlyRate" type="number" min="0"
+							step="0.01">
+					</div>
+
+					<div class="field full-width">
+						<label for="bio">About Me</label>
+						<textarea id="bio" name="bio" maxlength="2000"
+							placeholder="Describe your experience, services and strengths..."></textarea>
+					</div>
+				</div>
+
+				<div class="actions">
+					<button type="submit">Save Profile</button>
+					<button type="button" class="secondary" id="reloadBtn">
+						Reload Profile</button>
+				</div>
+
+				<p id="status" role="status" aria-live="polite"></p>
+			</section>
+		</form>
+	</main>
+
+	<script>
+    const contextPath = window.location.pathname.split("/")[1]
+        ? "/" + window.location.pathname.split("/")[1]
+        : "";
+
+    const form = document.getElementById("profileForm");
+    const statusBox = document.getElementById("status");
+
+    async function loadProfile() {
+        statusBox.textContent = "Loading profile...";
+
+        try {
+            const response = await fetch(
+                contextPath + "/freelancer-profile",
+                { credentials: "same-origin" }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                statusBox.textContent = "Please log in with your freelancer account.";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Profile endpoint returned HTTP " + response.status);
+            }
+
+            const profile = await response.json();
+
+            for (const field of [
+                "fullName", "email", "phone", "city", "skills",
+                "experienceYears", "hourlyRate", "bio"
+            ]) {
+                if (profile[field] !== undefined && profile[field] !== null) {
+                    document.getElementById(field).value = profile[field];
+                }
+            }
+
+            statusBox.textContent = "Profile loaded.";
+        } catch (error) {
+            statusBox.textContent =
+                "Profile backend is not connected yet. Complete Step 2 below.";
+            console.error(error);
+        }
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        statusBox.textContent = "Saving profile...";
+
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        try {
+            const response = await fetch(
+                contextPath + "/freelancer-profile",
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to save profile.");
+            }
+
+            statusBox.textContent = result.message || "Profile saved successfully.";
+        } catch (error) {
+            statusBox.textContent =
+                error.message || "Could not save profile. Please try again.";
+        }
+    });
+
+    document.getElementById("reloadBtn")
+        .addEventListener("click", loadProfile);
+
+    loadProfile();
+</script>
+
+</body>
+</html>

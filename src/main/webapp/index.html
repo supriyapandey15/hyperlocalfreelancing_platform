@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description"
+	content="SkillSphere connects customers and freelancers for local services and skills.">
+<title>SkillSphere | Local Skills. Real Opportunities.</title>
+
+<style>
+:root {
+	--primary: #2563eb;
+	--primary-dark: #1d4ed8;
+	--ink: #10234f;
+	--muted: #64748b;
+	--background: #f5f8ff;
+	--white: #ffffff;
+	--border: #e2e8f0;
+	--blue-light: #eaf2ff;
+	--radius: 18px;
+	--shadow: 0 12px 35px rgba(31, 74, 150, 0.08);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 95px;
+}
+
+body {
+	font-family: "Segoe UI", Arial, sans-serif;
+	color: var(--ink);
+	background: var(--white);
+	line-height: 1.6;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button, input {
+	font: inherit;
+}
+
+button, a {
+	-webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+	outline: 3px solid #93c5fd;
+	outline-offset: 3px;
+}
+
+.container {
+	width: min(1160px, 90%);
+	margin: auto;
+}
+
+/* Navigation */
+.navbar {
+	min-height: 82px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 25px;
+	padding: 14px 5%;
+	background: rgba(255, 255, 255, 0.96);
+	border-bottom: 1px solid #edf1f8;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	backdrop-filter: blur(14px);
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	flex-shrink: 0;
+}
+
+.logo-icon {
+	width: 47px;
+	height: 47px;
+	display: grid;
+	place-items: center;
+	border-radius: 15px;
+	background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+	color: white;
+	font-size: 27px;
+	font-weight: 800;
+	box-shadow: 0 6px 15px #2563eb30;
+}
+
+.logo h1 {
+	font-size: 23px;
+	line-height: 1.25;
+	letter-spacing: -0.7px;
+}
+
+.logo p {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: 27px;
+}
+
+.nav-links>a:not(.btn) {
+	font-size: 14px;
+	color: #475569;
+	transition: color 0.2s;
+}
+
+.nav-links>a:not(.btn):hover {
+	color: var(--primary);
+}
+
+.btn {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 9px;
+	min-height: 45px;
+	padding: 11px 21px;
+	border: 1px solid transparent;
+	border-radius: 11px;
+	background: var(--primary);
+	color: white;
+	font-weight: 650;
+	font-size: 14px;
+	cursor: pointer;
+	transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+	background: var(--primary-dark);
+	transform: translateY(-2px);
+	box-shadow: 0 7px 18px #2563eb30;
+}
+
+.btn-outline {
+	color: var(--primary);
+	background: white;
+	border-color: #bfdbfe;
+}
+
+.btn-outline:hover {
+	color: var(--primary-dark);
+	background: #eff6ff;
+}
+
+/* Hero */
+.hero-wrap {
+	background: radial-gradient(ellipse at 85% 20%, #dbeafe 0%, transparent 38%),
+		linear-gradient(120deg, #f8fbff, #edf4ff);
+	overflow: hidden;
+}
+
+.hero {
+	min-height: 475px;
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	align-items: center;
+	gap: 45px;
+	padding-top: 65px;
+	padding-bottom: 65px;
+}
+
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 13px;
+	border: 1px solid #cfe0ff;
+	border-radius: 30px;
+	background: #ffffffb8;
+	color: #1d4ed8;
+	font-size: 12px;
+	font-weight: 700;
+	margin-bottom: 22px;
+}
+
+.hero h2 {
+	font-size: clamp(38px, 5vw, 59px);
+	line-height: 1.1;
+	letter-spacing: -2.4px;
+	margin-bottom: 22px;
+	max-width: 620px;
+}
+
+.hero h2 span {
+	color: var(--primary);
+}
+
+.hero-copy {
+	color: #536783;
+	font-size: 16px;
+	max-width: 520px;
+	margin-bottom: 27px;
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.hero-note {
+	margin-top: 23px;
+	font-size: 12px;
+	color: #64748b;
+}
+
+.hero-art {
+	min-height: 320px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+
+.art-circle {
+	width: min(330px, 100%);
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 44% 56% 54% 46%/47% 43% 57% 53%;
+	background: linear-gradient(145deg, #dbeafe, #c7d7ff);
+	position: relative;
+}
+
+.art-main {
+	width: 76%;
+	height: 76%;
+	border-radius: 30px;
+	background: linear-gradient(145deg, #ffffff, #f2f6ff);
+	box-shadow: 0 20px 55px #244d9a22;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	transform: rotate(-4deg);
+}
+
+.art-symbol {
+	width: 92px;
+	height: 92px;
+	display: grid;
+	place-items: center;
+	border-radius: 28px;
+	background: linear-gradient(135deg, #60a5fa, #2563eb);
+	color: white;
+	font-size: 48px;
+	font-weight: 800;
+	box-shadow: 0 12px 25px #2563eb35;
+}
+
+.art-main strong {
+	font-size: 21px;
+	letter-spacing: -0.5px;
+}
+
+.art-main p {
+	max-width: 180px;
+	text-align: center;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.float-tag {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 12px 15px;
+	background: white;
+	border: 1px solid #e7edfa;
+	border-radius: 13px;
+	box-shadow: var(--shadow);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.float-tag span {
+	font-size: 21px;
+}
+
+.tag-top {
+	top: 32px;
+	right: -3px;
+}
+
+.tag-bottom {
+	bottom: 27px;
+	left: -8px;
+}
+
+/* Shared sections */
+.section {
+	padding-top: 76px;
+	padding-bottom: 76px;
+}
+
+.section-heading {
+	margin-bottom: 29px;
+}
+
+.section-label {
+	color: var(--primary);
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	margin-bottom: 8px;
+}
+
+.section-heading h2 {
+	font-size: clamp(27px, 3vw, 36px);
+	letter-spacing: -1.1px;
+	line-height: 1.25;
+}
+
+.section-heading p {
+	color: var(--muted);
+	margin-top: 9px;
+	font-size: 15px;
+}
+
+.section-heading-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+	gap: 20px;
+}
+
+/* Service search */
+.search-box {
+	display: flex;
+	gap: 12px;
+	padding: 12px;
+	margin-top: -28px;
+	position: relative;
+	z-index: 2;
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: 15px;
+	box-shadow: 0 12px 32px #183d7910;
+}
+
+.search-box input {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px;
+	border: 1px solid transparent;
+	border-radius: 9px;
+	background: #f7f9fd;
+	color: var(--ink);
+	outline: none;
+}
+
+.search-box input:focus {
+	border-color: #93c5fd;
+	background: white;
+}
+
+.search-box input::placeholder {
+	color: #8290a5;
+}
+
+.search-help {
+	margin-top: 10px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+/* Categories */
+.services-section {
+	background: #f8faff;
+}
+
+.category-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.category-card {
+	display: block;
+	width: 100%;
+	padding: 24px 21px;
+	text-align: left;
+	background: white;
+	border: 1px solid #e7edf8;
+	border-radius: 16px;
+	cursor: pointer;
+	transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+}
+
+.category-card:hover {
+	transform: translateY(-5px);
+	border-color: #bfdbfe;
+	box-shadow: 0 15px 30px #244d9a12;
+}
+
+.category-icon {
+	width: 54px;
+	height: 54px;
+	display: grid;
+	place-items: center;
+	border-radius: 16px;
+	background: var(--icon-bg, #eaf2ff);
+	color: var(--icon-color, #2563eb);
+	font-size: 26px;
+	margin-bottom: 19px;
+}
+
+.category-card h3 {
+	font-size: 16px;
+	margin-bottom: 5px;
+}
+
+.category-card p {
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.card-arrow {
+	display: inline-block;
+	margin-top: 15px;
+	color: var(--primary);
+	font-size: 19px;
+	line-height: 1;
+}
+
+.empty-message {
+	display: none;
+	margin-top: 20px;
+	padding: 25px;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: white;
+	color: var(--muted);
+	text-align: center;
+}
+
+/* How it works */
+.steps-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 22px;
+}
+
+.step-card {
+	padding: 28px;
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	background: white;
+}
+
+.step-number {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 20px;
+	border-radius: 15px;
+	background: var(--blue-light);
+	color: var(--primary);
+	font-size: 21px;
+	font-weight: 800;
+}
+
+.step-card h3 {
+	font-size: 18px;
+	margin-bottom: 9px;
+}
+
+.step-card p {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+/* CTA */
+.cta {
+	padding: 38px 42px;
+	border-radius: 20px;
+	background: linear-gradient(115deg, #1d4ed8, #4f46e5);
+	color: white;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 25px;
+}
+
+.cta h2 {
+	font-size: clamp(23px, 3vw, 30px);
+	line-height: 1.3;
+	margin-bottom: 8px;
+}
+
+.cta p {
+	color: #e0e7ff;
+	font-size: 14px;
+}
+
+.cta .btn {
+	background: white;
+	color: #1d4ed8;
+	flex-shrink: 0;
+}
+
+.cta .btn:hover {
+	background: #eff6ff;
+}
+
+/* Footer */
+.footer {
+	margin-top: 76px;
+	padding: 27px 5%;
+	border-top: 1px solid var(--border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 18px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.footer .logo-icon {
+	width: 35px;
+	height: 35px;
+	font-size: 20px;
+	border-radius: 11px;
+}
+
+.footer .logo h1 {
+	font-size: 17px;
+}
+
+.footer .logo p {
+	font-size: 10px;
+}
+
+.footer-links {
+	display: flex;
+	gap: 22px;
+}
+
+.footer-links a:hover {
+	color: var(--primary);
+}
+
+@media ( max-width : 900px) {
+	.navbar {
+		padding-left: 4%;
+		padding-right: 4%;
+	}
+	.nav-links {
+		gap: 16px;
+	}
+	.hero {
+		gap: 20px;
+	}
+	.hero h2 {
+		letter-spacing: -1.5px;
+	}
+	.category-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media ( max-width : 650px) {
+	.navbar {
+		align-items: flex-start;
+		flex-wrap: wrap;
+		gap: 13px;
+	}
+	.nav-links {
+		width: 100%;
+		justify-content: space-between;
+		gap: 10px;
+	}
+	.nav-links>a:not(.btn) {
+		font-size: 12px;
+	}
+	.nav-links .btn {
+		min-height: 37px;
+		padding: 8px 12px;
+		font-size: 12px;
+	}
+	.hero {
+		grid-template-columns: 1fr;
+		padding-top: 49px;
+		padding-bottom: 52px;
+	}
+	.hero h2 {
+		font-size: clamp(37px, 10vw, 49px);
+	}
+	.hero-art {
+		min-height: 280px;
+		margin-top: 5px;
+	}
+	.art-circle {
+		width: 260px;
+	}
+	.tag-top {
+		right: 0;
+	}
+	.tag-bottom {
+		left: 0;
+	}
+	.search-box {
+		flex-direction: column;
+		margin-top: -20px;
+	}
+	.search-box .btn {
+		width: 100%;
+	}
+	.section {
+		padding-top: 55px;
+		padding-bottom: 55px;
+	}
+	.section-heading-row {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+	.steps-grid {
+		grid-template-columns: 1fr;
+	}
+	.cta {
+		align-items: flex-start;
+		flex-direction: column;
+		padding: 29px 24px;
+	}
+	.footer {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+@media ( max-width : 380px) {
+	.category-grid {
+		grid-template-columns: 1fr;
+	}
+	.hero-actions {
+		flex-direction: column;
+	}
+	.hero-actions .btn {
+		width: 100%;
+	}
+}
+
+@media ( prefers-reduced-motion : reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*, *::before, *::after {
+		transition-duration: 0.01ms !important;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<header class="navbar">
+		<a href="index.html" class="logo" aria-label="SkillSphere home">
+			<div class="logo-icon">S</div>
+			<div>
+				<h1>SkillSphere</h1>
+				<p>Local Skills. Real Opportunities.</p>
+			</div>
+		</a>
+
+		<nav class="nav-links" aria-label="Main navigation">
+			<a href="#home">Home</a> <a href="#categories">Services</a> <a
+				href="#how-it-works">How It Works</a> <a href="customer-login.html">Login</a>
+			<a href="signup.html" class="btn">Get Started <span
+				aria-hidden="true">→</span></a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero-wrap" id="home">
+			<div class="hero container">
+				<div class="hero-content">
+					<div class="eyebrow">
+						<span aria-hidden="true">✦</span> Your neighbourhood, your
+						opportunities
+					</div>
+
+					<h2>
+						Local skills.<br> <span>Real possibilities.</span>
+					</h2>
+
+					<p class="hero-copy">Discover a range of services and bring
+						your ideas to life. SkillSphere is designed to connect people who
+						need services with people who have skills to share.</p>
+
+					<div class="hero-actions">
+						<a href="signup.html" class="btn"> Join SkillSphere <span
+							aria-hidden="true">→</span>
+						</a> <a href="#categories" class="btn btn-outline"> Explore
+							Services </a>
+					</div>
+
+					<p class="hero-note">A place to discover skills, explore
+						services and connect.</p>
+				</div>
+
+				<div class="hero-art" aria-label="SkillSphere brand illustration">
+					<div class="art-circle">
+						<div class="art-main">
+							<div class="art-symbol">S</div>
+							<strong>SkillSphere</strong>
+							<p>Local skills meet everyday needs.</p>
+						</div>
+					</div>
+
+					<div class="float-tag tag-top">
+						<span aria-hidden="true">💻</span> Skills &amp; services
+					</div>
+
+					<div class="float-tag tag-bottom">
+						<span aria-hidden="true">🤝</span> Local connections
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" aria-label="Search services">
+			<div class="search-box">
+				<input type="search" id="serviceSearch"
+					placeholder="Search service categories..."
+					aria-label="Search service categories">
+				<button class="btn" id="searchButton" type="button">
+					Search <span aria-hidden="true">→</span>
+				</button>
+			</div>
+			<p class="search-help">Search the service categories displayed
+				below.</p>
+		</section>
+
+		<section class="section services-section" id="categories">
+			<div class="container">
+				<div class="section-heading section-heading-row">
+					<div>
+						<p class="section-label">Explore SkillSphere</p>
+						<h2>Services for every kind of skill.</h2>
+						<p>Browse the categories and find the type of service you
+							need.</p>
+					</div>
+				</div>
+
+				<div class="category-grid" id="categoryList">
+					<button class="category-card" type="button"
+						data-category="web development">
+						<span class="category-icon"
+							style="--icon-bg: #eaf2ff; --icon-color: #2563eb"
+							aria-hidden="true">⌘</span>
+						<h3>Web Development</h3>
+						<p>Websites and applications</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="graphic design">
+						<span class="category-icon"
+							style="--icon-bg: #fff0f2; --icon-color: #e34c76"
+							aria-hidden="true">✎</span>
+						<h3>Graphic Design</h3>
+						<p>Logos, posters and branding</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="tutoring">
+						<span class="category-icon"
+							style="--icon-bg: #e8faf3; --icon-color: #059669"
+							aria-hidden="true">▤</span>
+						<h3>Tutoring</h3>
+						<p>Learning and educational support</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="home repairs">
+						<span class="category-icon"
+							style="--icon-bg: #fff4e5; --icon-color: #d97706"
+							aria-hidden="true">⚒</span>
+						<h3>Home Repairs</h3>
+						<p>Help with everyday repair tasks</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="digital marketing">
+						<span class="category-icon"
+							style="--icon-bg: #f1eaff; --icon-color: #7c3aed"
+							aria-hidden="true">↗</span>
+						<h3>Digital Marketing</h3>
+						<p>Online promotion and content</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="photography">
+						<span class="category-icon"
+							style="--icon-bg: #e8f7ff; --icon-color: #0284c7"
+							aria-hidden="true">◎</span>
+						<h3>Photography</h3>
+						<p>Photos for moments and projects</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="content writing">
+						<span class="category-icon"
+							style="--icon-bg: #fff7d6; --icon-color: #b77905"
+							aria-hidden="true">✍</span>
+						<h3>Content Writing</h3>
+						<p>Articles and creative writing</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+
+					<button class="category-card" type="button"
+						data-category="other services">
+						<span class="category-icon"
+							style="--icon-bg: #e9efff; --icon-color: #4f46e5"
+							aria-hidden="true">✦</span>
+						<h3>Other Services</h3>
+						<p>Explore more types of skills</p>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</button>
+				</div>
+
+				<div class="empty-message" id="emptyMessage" role="status">No
+					matching categories found. Try another search.</div>
+			</div>
+		</section>
+
+		<section class="section container" id="how-it-works">
+			<div class="section-heading">
+				<p class="section-label">Simple and straightforward</p>
+				<h2>How SkillSphere works</h2>
+				<p>A simple introduction to connecting customers and
+					freelancers.</p>
+			</div>
+
+			<div class="steps-grid">
+				<article class="step-card">
+					<div class="step-number">01</div>
+					<h3>Explore services</h3>
+					<p>Browse the available service categories to discover skills
+						that match your needs.</p>
+				</article>
+
+				<article class="step-card">
+					<div class="step-number">02</div>
+					<h3>Create an account</h3>
+					<p>Register on SkillSphere to get started with the platform.</p>
+				</article>
+
+				<article class="step-card">
+					<div class="step-number">03</div>
+					<h3>Connect around skills</h3>
+					<p>SkillSphere is designed to bring people seeking services and
+						people offering skills together.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="container">
+			<div class="cta">
+				<div>
+					<h2>Have a skill to share?</h2>
+					<p>Create an account and take the first step with SkillSphere.</p>
+				</div>
+				<a href="signup.html" class="btn"> Get Started <span
+					aria-hidden="true">→</span>
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<a href="index.html" class="logo" aria-label="SkillSphere home">
+			<div class="logo-icon">S</div>
+			<div>
+				<h1>SkillSphere</h1>
+				<p>Local Skills. Real Opportunities.</p>
+			</div>
+		</a>
+
+		<p>
+			© <span id="currentYear"></span> SkillSphere. All rights reserved.
+		</p>
+
+		<nav class="footer-links" aria-label="Footer navigation">
+			<a href="#home">Home</a> <a href="customer-login.html">Login</a> <a
+				href="signup.html">Register</a>
+		</nav>
+	</footer>
+
+	<script>
+		document.getElementById("currentYear").textContent = new Date()
+				.getFullYear();
+
+		const searchInput = document.getElementById("serviceSearch");
+		const searchButton = document.getElementById("searchButton");
+		const categories = document.querySelectorAll(".category-card");
+		const emptyMessage = document.getElementById("emptyMessage");
+
+		function filterCategories() {
+			const searchText = searchInput.value.trim().toLowerCase();
+			let visibleCount = 0;
+
+			categories.forEach(function(card) {
+				const category = card.dataset.category;
+				const cardText = card.textContent.toLowerCase();
+
+				const matches = category.includes(searchText)
+						|| cardText.includes(searchText);
+
+				card.style.display = matches ? "" : "none";
+
+				if (matches) {
+					visibleCount++;
+				}
+			});
+
+			emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+		}
+
+		searchButton.addEventListener("click", filterCategories);
+
+		searchInput.addEventListener("input", filterCategories);
+
+		searchInput.addEventListener("keydown", function(event) {
+			if (event.key === "Enter") {
+				filterCategories();
+			}
+		});
+
+		categories.forEach(function(card) {
+			card.addEventListener("click", function() {
+				searchInput.value = card.dataset.category;
+				filterCategories();
+				document.getElementById("categories").scrollIntoView({
+					behavior : "smooth",
+					block : "start"
+				});
+			});
+		});
+	</script>
+
+</body>
+</html>

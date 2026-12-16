@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | SkillSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8edff, #f8f9ff);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(30, 40, 100, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            color: #5145cd;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        h2 {
+            margin-bottom: 18px;
+            color: #222;
+            text-align: center;
+        }
+
+        .role-switch {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .role-switch a {
+            padding: 11px 4px;
+            text-align: center;
+            border: 1px solid #d6d6e0;
+            border-radius: 8px;
+            color: #5145cd;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .role-switch a:hover {
+            background: #eeecff;
+        }
+
+        .role-switch a.active {
+            background: #5145cd;
+            color: white;
+            border-color: #5145cd;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6d6e0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #5145cd;
+            box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #5145cd;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0 20px;
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #555;
+            margin: 0;
+        }
+
+        .remember input {
+            width: auto;
+        }
+
+        a {
+            color: #5145cd;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #5145cd;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #4035b5;
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        #message {
+            display: none;
+            padding: 11px;
+            margin-bottom: 16px;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #message.error {
+            display: block;
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        #message.success {
+            display: block;
+            background: #eaf8ef;
+            color: #187443;
+        }
+
+        .signup-link,
+        .back-link {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .signup-link {
+            margin-top: 22px;
+            color: #666;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 25px 20px;
+            }
+
+            .role-switch {
+                gap: 5px;
+            }
+
+            .role-switch a {
+                font-size: 12px;
+                padding: 10px 2px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-container">
+        <div class="logo">SkillSphere</div>
+
+        <p class="subtitle">
+            Find trusted local professionals near you
+        </p>
+
+        <h2>Customer Login</h2>
+
+        <nav class="role-switch" aria-label="Choose login type">
+            <a href="customer-login.html"
+               class="active"
+               aria-current="page">Customer</a>
+
+            <a href="freelancer-login.html">Freelancer</a>
+
+            <a href="admin-login.html">Admin</a>
+        </nav>
+
+        <div id="message" role="alert" aria-live="polite"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword">Show</button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember">
+                    <input type="checkbox" id="rememberMe">
+                    Remember email
+                </label>
+
+                <a href="forgot-password.html" id="forgotPassword">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Login as Customer
+            </button>
+        </form>
+
+        <p class="signup-link">
+            Don't have an account?
+            <a href="signup.html">Create an account</a>
+        </p>
+
+        <a href="index.html" class="back-link">
+            &larr; Back to Home
+        </a>
+    </main>
+
+    <script>
+        "use strict";
+
+        // Detect the web application's context path.
+        // Example: /hyperlocalfreelancing/customer-login.html
+        const pathParts = window.location.pathname.split("/").filter(Boolean);
+        const contextPath = pathParts.length > 0
+            ? "/" + pathParts[0]
+            : "";
+
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const rememberMe = document.getElementById("rememberMe");
+        const loginButton = document.getElementById("loginButton");
+        const message = document.getElementById("message");
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = type;
+        }
+
+        // Restore remembered email.
+        try {
+            const savedEmail = localStorage.getItem("rememberedEmail");
+
+            if (savedEmail) {
+                emailInput.value = savedEmail;
+                rememberMe.checked = true;
+            }
+        } catch (error) {
+            console.warn("Local storage is unavailable.", error);
+        }
+
+        // Show or hide password.
+        document.getElementById("togglePassword")
+            .addEventListener("click", function () {
+                const hidden = passwordInput.type === "password";
+
+                passwordInput.type = hidden ? "text" : "password";
+                this.textContent = hidden ? "Hide" : "Show";
+            });
+
+        // Customer login.
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            message.className = "";
+            message.textContent = "";
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                showMessage(
+                    "Please enter your email and password.",
+                    "error"
+                );
+                return;
+            }
+
+            try {
+                if (rememberMe.checked) {
+                    localStorage.setItem("rememberedEmail", email);
+                } else {
+                    localStorage.removeItem("rememberedEmail");
+                }
+            } catch (error) {
+                console.warn("Unable to save remembered email.", error);
+            }
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append("email", email);
+                formData.append("password", password);
+                formData.append("role", "CUSTOMER");
+
+                const response = await fetch(contextPath + "/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded;charset=UTF-8"
+                    },
+                    body: formData.toString(),
+                    credentials: "same-origin"
+                });
+
+                const result = (await response.text()).trim();
+
+                if (response.ok && result === "CUSTOMER_LOGIN_SUCCESS") {
+                    showMessage(
+                        "Login successful! Redirecting...",
+                        "success"
+                    );
+
+                    window.location.assign(
+                        contextPath + "/customer-dashboard.html"
+                    );
+                    return;
+                }
+
+                if (result === "INVALID_CREDENTIALS") {
+                    showMessage(
+                        "Incorrect email or password.",
+                        "error"
+                    );
+                } else if (result === "ROLE_MISMATCH") {
+                    showMessage(
+                        "This account is not registered as a customer. " +
+                        "Please select the correct login type.",
+                        "error"
+                    );
+                } else if (result === "MISSING_FIELDS") {
+                    showMessage(
+                        "Please enter your email and password.",
+                        "error"
+                    );
+                } else {
+                    console.error(
+                        "Login response:",
+                        response.status,
+                        result
+                    );
+
+                    showMessage(
+                        "Login failed. Please try again. " +
+                        "If the problem continues, check the server logs.",
+                        "error"
+                    );
+                }
+            } catch (error) {
+                console.error("Customer login error:", error);
+
+                showMessage(
+                    "Unable to connect to the server. Check that Tomcat is running.",
+                    "error"
+                );
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Login as Customer";
+            }
+        });
+
+        // Forgot-password navigation.
+        document.getElementById("forgotPassword")
+            .addEventListener("click", function (event) {
+                event.preventDefault();
+
+                window.location.href =
+                    contextPath + "/forgot-password.html";
+            });
+    </script>
+</body>
+</html>
