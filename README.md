@@ -45,7 +45,6 @@ SkillSphere aims to provide a common platform where:
 - Integrated Hibernate for database operations.
 - Implemented data fetching from the database.
 
-*The completion statuses above describe the modules developed so far. Individual features should be considered complete only after their functionality has been tested.*
 
 ---
 
@@ -107,7 +106,6 @@ Hyperlocalfreelancing/
 └── .gitignore
 ```
 
-*This is an indicative structure. Update it if your actual package or file names differ.*
 
 ---
 
