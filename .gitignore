@@ -1,0 +1,22 @@
+# Eclipse
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Build output
+target/
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+*.properties.local
+
+# OS files
+.DS_Store
+Thumbs.db
